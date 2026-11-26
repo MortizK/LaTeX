@@ -1,0 +1,50 @@
+\documentclass[a4paper]{article}
+
+\newcommand{\docTitle}{Maschinelles Lernen}
+
+\input{../preamble.tex}
+
+\title{\docTitle}
+\author{Moritz}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\lecture{2026-11-}
+
+\section{Probabilistische Entscheidungstheorie nach Bayes}
+
+\subsection{Minimum Bayesian Risk}
+
+\subsection{Minimax}
+
+\subsection{Neyman-Pearson}
+
+S. 11 ist eine Gute Klausurfrage
+
+\lecture{2026-11-2026}
+
+\subsection{Wiederholung}
+
+\begin{itemize} 
+    \item Was ist das Grundprinzip eines MBR-Klassifikators?
+
+    Das Bayesian Risk, das sich aus der Wahrscheinlichkeit  des Schätzens einer Klasse $\omega i$ bei tatsächlichem Vorliegen von Klasse  und dem zugehörigen Loss  berechnet, wird durch den MBT-Klassifikator minimiert.
+    \item Was ist die Voraussetzung, damit ein MBR-Klassifikator zu einem MAP-Klassifikator wird?
+
+    Verwendung des 0/1-Loss ist möglich
+    \item Unter welcher Voraussetzung wird ein MAP- zu einem ML-Klassifikator?
+
+    Neben der Verwendung des 0/1-Loss sind zusätzlich die a-Priori-Wahrscheinlichkeiten aller c  Klassen gleich, d.h. $P_j  = \frac{1}{c}$
+    \item Welche Größe, die bei MBR-Klassifikatoren bekannt ist, muss man für einen Minimax-Klassifikator nicht kennen?
+
+    Die a-Priori-Wahrscheinlichkeiten, da diese im Zuge des Minimax-Klassifikators als "Worst Case"-Szenario geschätzt werden.
+
+    \item Welcher Parameter bleibt bei einem Neyman-Pearson-Klassifikator konstant?
+
+    Die False-Alarm-Rate, daher auch der alternative Name CFAR (Constant False Alarm Rate)-Detektor
+\end{itemize}
+
+\end{document}
