@@ -1,0 +1,199 @@
+\documentclass[a4paper,11pt]{article}
+
+\newcommand{\docTitle}{Robotik -- Prüfungstraining: Lösungen}
+\input{../preamble.tex}
+
+\title{\docTitle}
+\author{Lösungsvorschläge}
+\date{\today}
+
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+
+\section*{Lösungen zu den Rechenaufgaben}
+
+\begin{enumerate}[label=\textbf{R\arabic*.}, leftmargin=*]
+    \item Für die Vorwärtskinematik gilt
+    \[
+        x=l_1\cos q_1+l_2\cos(q_1+q_2),\qquad
+        y=l_1\sin q_1+l_2\sin(q_1+q_2).
+    \]
+    Damit ergeben sich
+    \begin{align*}
+        x=0{,}40\cos30^\circ+0{,}30\cos90^\circ
+          &\approx 0{,}346\,\mathrm{m},\\
+        y=0{,}40\sin30^\circ+0{,}30\sin90^\circ
+          &=0{,}500\,\mathrm{m}.
+    \end{align*}
+    Also liegt der TCP bei $(0{,}346,0{,}500)\,\mathrm{m}$.
+
+    \item Der Abstand des Ziels vom Ursprung beträgt
+    $r=\sqrt{0{,}30^2+0{,}40^2}=0{,}50\,\mathrm{m}$.
+    Aus dem Kosinussatz folgt
+    \[
+        \cos q_2=\frac{r^2-l_1^2-l_2^2}{2l_1l_2}=0,
+        \qquad q_2=\pm90^\circ.
+    \]
+    Mit $q_2=90^\circ$ ist
+    \[
+        q_1=\operatorname{atan2}(0{,}40,0{,}30)
+             -\operatorname{atan2}(0{,}40,0{,}30)=0^\circ.
+    \]
+    Eine Lösung ist somit $(q_1,q_2)=(0^\circ,90^\circ)$. Die zweite
+    Ellbogenkonfiguration ist $(q_1,q_2)\approx(106{,}3^\circ,-90^\circ)$.
+
+    \item     Mit $c_\theta=\cos\theta$, $s_\theta=\sin\theta$ und analog für $\alpha$
+    lautet die Standard-DH-Matrix
+    \[
+        {}^{i-1}T_i=
+        \begin{bmatrix}
+            c_\theta & -s_\theta c_\alpha & s_\theta s_\alpha & a c_\theta\\
+            s_\theta & c_\theta c_\alpha & -c_\theta s_\alpha & a s_\theta\\
+            0 & s_\alpha & c_\alpha & d\\
+            0 & 0 & 0 & 1
+        \end{bmatrix}.
+    \]
+    Einsetzen von $\theta=90^\circ$, $\alpha=0$, $a=0{,}20\,\mathrm{m}$ und
+    $d=0{,}10\,\mathrm{m}$ ergibt
+    \[
+        {}^{i-1}T_i=
+        \begin{bmatrix}
+            0 & -1 & 0 & 0\\
+            1 & 0 & 0 & 0{,}20\\
+            0 & 0 & 1 & 0{,}10\\
+            0 & 0 & 0 & 1
+        \end{bmatrix}.
+    \]
+
+    \item a) Pro Motorumdrehung werden $512\cdot4=2048$ Flanken gezählt.
+    Bei der Übersetzung $50:1$ sind es am Abtrieb
+    \[
+        N_\mathrm{ab}=2048\cdot50=102\,400
+    \]
+    Flanken pro Umdrehung.\\
+    b) Die gemessene Zählrate beträgt
+    $4096/0{,}010=409\,600$ Flanken/s. Die Motordrehzahl ist
+    $409\,600/2048=200\,\mathrm{U/s}$. Damit ist
+    \[
+        n_\mathrm{ab}=\frac{200}{50}\cdot60
+        =240\,\mathrm{U/min}.
+    \]
+
+    \item Bei einer Übersetzung $i=25$ ist die Abtriebsdrehzahl
+    \[
+        n_\mathrm{ab}=\frac{3000}{25}=120\,\mathrm{U/min}.
+    \]
+    Das Abtriebsdrehmoment unter Berücksichtigung des Wirkungsgrads ist
+    \[
+        M_\mathrm{ab}=M_\mathrm{motor}\,i\,\eta
+        =0{,}08\cdot25\cdot0{,}80
+        =1{,}6\,\mathrm{Nm}.
+    \]
+
+    \item Das Reibmoment ist $M_f=b\omega=0{,}05\cdot2=0{,}10\,\mathrm{Nm}$.
+    Das resultierende Moment und die Winkelbeschleunigung sind
+    \begin{align*}
+        M_\mathrm{netto}
+            &=0{,}50-0{,}20-0{,}10=0{,}20\,\mathrm{Nm},\\
+        \dot\omega
+            &=\frac{M_\mathrm{netto}}{J}
+             =\frac{0{,}20}{0{,}02}=10\,\mathrm{rad/s^2}.
+    \end{align*}
+
+    \item Für den Differentialantrieb gilt
+    \begin{align*}
+        v&=\frac{v_R+v_L}{2}=0{,}20\,\mathrm{m/s},\\
+        \omega&=\frac{v_R-v_L}{b}
+            =\frac{0{,}30-0{,}10}{0{,}40}
+            =0{,}50\,\mathrm{rad/s}.
+    \end{align*}
+    Der Kurvenradius des Mittelpunkts ist
+    $R=v/\omega=0{,}40\,\mathrm{m}$.
+
+    \item Mit der vorgegebenen Mittelpunktapproximation ergibt sich
+    \[
+        \Delta s=\frac{0{,}20+0{,}12}{2}=0{,}16\,\mathrm{m},
+        \qquad
+        \Delta\theta=\frac{0{,}20-0{,}12}{0{,}40}=0{,}20\,\mathrm{rad}.
+    \]
+    Die mittlere Orientierung im Schritt beträgt
+    $\theta+\Delta\theta/2=0{,}10\,\mathrm{rad}$. Also
+    \begin{align*}
+        x_\mathrm{neu}
+            &=1{,}00+0{,}16\cos(0{,}10)
+              \approx1{,}159\,\mathrm{m},\\
+        y_\mathrm{neu}
+            &=2{,}00+0{,}16\sin(0{,}10)
+              \approx2{,}016\,\mathrm{m},\\
+        \theta_\mathrm{neu}&=0{,}20\,\mathrm{rad}.
+    \end{align*}
+
+    \item Der Weg pro Flanke beträgt
+    $2\pi r/500=2\pi\cdot0{,}05/500$. Daher
+    \[
+        \Delta s_L=80\frac{2\pi\cdot0{,}05}{500}
+            \approx0{,}0503\,\mathrm{m},
+        \qquad
+        \Delta s_R=100\frac{2\pi\cdot0{,}05}{500}
+            \approx0{,}0628\,\mathrm{m}.
+    \]
+    Der Mittelpunkt legt
+    \[
+        \Delta s=\frac{\Delta s_R+\Delta s_L}{2}
+            \approx0{,}0565\,\mathrm{m}
+    \]
+    zurück und dreht sich um
+    \[
+        \Delta\theta=\frac{\Delta s_R-\Delta s_L}{b}
+            \approx\frac{0{,}0126}{0{,}30}
+            =0{,}0419\,\mathrm{rad}\approx2{,}40^\circ.
+    \]
+
+    \item Zwei Minuten sind $120\,\mathrm{s}$. Der integrierte Winkelfehler ist
+    \[
+        \Delta\psi=0{,}4^\circ/\mathrm{s}\cdot120\,\mathrm{s}
+        =48^\circ.
+    \]
+\end{enumerate}
+
+\section*{Lösungshinweise zu den Transferfragen}
+
+\begin{enumerate}[label=\textbf{T\arabic*.}, leftmargin=*]
+    \item A* eignet sich zur globalen Suche in einem Graphen oder Raster. Es
+    bewertet einen Knoten mit $f(n)=g(n)+h(n)$: $g(n)$ sind die bisher
+    angefallenen Kosten, $h(n)$ schätzt die verbleibenden Kosten bis zum Ziel.
+    Eine geeignete zulässige Heuristik kann die Suche zum Ziel lenken, ohne die
+    optimale Lösung zu überschätzen. Zur lokalen Bahnverfolgung kann zum Beispiel
+    Pure Pursuit verwendet werden.
+
+    \item Radschlupf, unterschiedliche Raddurchmesser, Encoderauflösung und
+    Bodenunebenheiten verursachen Fehler. Bei der Integration summieren sich
+    diese über die Fahrt. Eine externe Positionskorrektur, etwa durch LiDAR
+    oder visuelle Odometrie, kann die Drift begrenzen. Auch eine Fusion von
+    Encoder und IMU oder die Erkennung bekannter Landmarken hilft.
+
+    \item     Bei der Vorhersage schreibt der EKF den Zustand mit dem Bewegungsmodell
+    und der Odometrie fort. Dabei wird auch die Unsicherheit aktualisiert.
+    Bei der Korrektur vergleicht er Messungen mit den vorhergesagten Werten
+    und nutzt deren Abweichung sowie Messunsicherheit zur Zustandskorrektur.
+    Encoder messen Radbewegungen, die IMU Drehraten und Beschleunigungen,
+    LiDAR liefert Geometrie für die Lokalisierung. Diese Informationen können
+    die Drift gemeinsam begrenzen.
+
+    \item DH-Parameter beschreiben die relative Lage benachbarter
+    Gelenkkoordinatensysteme: $\theta$ und $d$ beziehen sich auf die
+    Gelenkachse, $a$ und $\alpha$ auf die gemeinsame Normale. Für jedes Glied
+    wird eine homogene Transformationsmatrix gebildet. Durch Multiplikation
+    entlang der Kette erhält man die Pose des TCP im Basis-Koordinatensystem.
+    Falsch gewählte Achsen oder Koordinatensysteme führen zu falschen
+    Parametern und damit zu einer falschen berechneten Position und Orientierung.
+
+    \item Pneumatik eignet sich für schnelle Bewegungen mit kleiner Kraft;
+    Hydraulik für sehr große Kräfte. Auch Elektromotoren sind mit passender
+    Auslegung möglich. Ein Nachteil der Pneumatik ist die kompressible Luft,
+    die eine präzise Positionsregelung erschwert. Hydraulik kann Leckage- und
+    Wartungsprobleme verursachen.
+\end{enumerate}
+
+\end{document}

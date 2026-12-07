@@ -1,0 +1,136 @@
+\documentclass[a4paper,11pt]{article}
+
+\newcommand{\docTitle}{Robotik -- Prüfungstraining}
+\input{../preamble.tex}
+
+\title{\docTitle}
+\author{Aufgabenpool}
+\date{\today}
+
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+
+\section*{Prüfungsformat}
+Die angekündigte Prüfung dauert 30 Minuten: 10 Minuten Multiple Choice (QuizAcademy)
+und 20 Minuten für zwei kurze Rechen- bzw. Denkaufgaben sowie eine Transferfrage.
+Die Multiple-Choice-Übungen sind hier nicht wiederholt.
+
+\href{https://quizacademy.io/course/U-CILZPF}{QuizAcademy-Übungen}
+
+Die folgenden zehn Rechenaufgaben und fünf Transferfragen bilden einen Aufgabenpool,
+keine vollständige Prüfung. Für eine 20-Minuten-Simulation bearbeiten Sie zwei
+Rechenaufgaben und eine Transferfrage. Wählen Sie nach Möglichkeit Aufgaben aus
+verschiedenen Themenbereichen. Rechenweg und Einheiten angeben; sinnvolle
+Zwischenschritte werden berücksichtigt.
+
+\section*{Rechenaufgaben}
+
+\subsection*{Manipulatoren und DH-Parameter}
+
+\begin{enumerate}[label=\textbf{R\arabic*.}, leftmargin=*]
+    \item \textbf{Vorwärtskinematik eines 2-DOF-Manipulators}\\
+    Ein planarer Manipulator hat die Gliedlängen $l_1=0{,}40\,\mathrm{m}$ und
+    $l_2=0{,}30\,\mathrm{m}$. Die Gelenkwinkel sind
+    $q_1=30^\circ$ und $q_2=60^\circ$, wobei $q_2$ relativ zum ersten Glied
+    gemessen wird. Berechnen Sie die Position des TCP $(x,y)$.
+
+    \item \textbf{Inverse Kinematik}\\
+    Ein planarer 2R-Manipulator hat $l_1=0{,}30\,\mathrm{m}$ und
+    $l_2=0{,}40\,\mathrm{m}$. Der TCP soll den Punkt
+    $(x,y)=(0{,}30,0{,}40)\,\mathrm{m}$ erreichen. Bestimmen Sie eine mögliche
+    Gelenkkonfiguration $(q_1,q_2)$. Geben Sie an, ob es eine zweite Lösung gibt.
+
+    \item \textbf{DH-Transformation}\\
+    Für ein Glied gelten die DH-Parameter
+    $a=0{,}20\,\mathrm{m}$, $\alpha=0$, $d=0{,}10\,\mathrm{m}$ und
+    $\theta=90^\circ$. Stellen Sie die homogene Transformationsmatrix
+    ${}^{i-1}T_i$ nach der Standard-DH-Konvention auf.
+\end{enumerate}
+
+\subsection*{Sensorik und Aktorik}
+
+\begin{enumerate}[label=\textbf{R\arabic*.}, leftmargin=*, start=4]
+    \item \textbf{Encoder mit Getriebe}\\
+    Ein Encoder liefert $512$ Impulse pro Motorumdrehung. Durch Quadraturauswertung
+    werden alle vier Flanken gezählt. Das Getriebe hat eine Übersetzung von $50:1$
+    (Motor zu Abtrieb).\\
+    a) Wie viele gezählte Flanken entfallen auf eine Abtriebsumdrehung?\\
+    b) In $10\,\mathrm{ms}$ werden $4096$ Flanken gezählt. Bestimmen Sie die
+    Abtriebsdrehzahl in $\mathrm{U/min}$.
+
+    \item \textbf{Motor und Getriebe}\\
+    Motordrehzahl: $3000\,\mathrm{U/min}$; Motordrehmoment: $0{,}08\,\mathrm{Nm}$.
+    Ein Getriebe mit Übersetzung $25:1$ hat den Wirkungsgrad $\eta=0{,}80$.
+    Berechnen Sie Abtriebsdrehzahl und
+    Abtriebsdrehmoment. Nehmen Sie für die Drehzahl ein ideales Getriebe an.
+
+    \item \textbf{Beschleunigung eines Motor-Gelenk-Systems}\\
+    Auf ein Gelenk wirken ein Motordrehmoment von $0{,}50\,\mathrm{Nm}$ und ein
+    entgegenwirkendes Lastmoment von $0{,}20\,\mathrm{Nm}$. Die viskose
+    Reibung ist $M_f=b\omega$ mit $b=0{,}05\,\mathrm{Nms/rad}$.
+    Bei $\omega=2\,\mathrm{rad/s}$ beträgt das Trägheitsmoment
+    $J=0{,}02\,\mathrm{kg\,m^2}$. Bestimmen Sie die Winkelbeschleunigung.
+\end{enumerate}
+
+\subsection*{Mobile Robotik und Sensorfusion}
+
+\begin{enumerate}[label=\textbf{R\arabic*.}, leftmargin=*, start=7]
+    \item \textbf{Differentialantrieb}\\
+    Die Radumfangsgeschwindigkeiten links und rechts sind
+    $v_L=0{,}10\,\mathrm{m/s}$ und $v_R=0{,}30\,\mathrm{m/s}$.
+    Der Radabstand ist $b=0{,}40\,\mathrm{m}$. Bestimmen Sie $v$, $\omega$
+    und den Kurvenradius des Mittelpunkts.
+
+    \item \textbf{Odometrie aus Radwegen}\\
+    In einem Zeitschritt legen das linke und rechte Rad die Wege
+    $\Delta s_L=0{,}12\,\mathrm{m}$ und $\Delta s_R=0{,}20\,\mathrm{m}$ zurück.
+    Der Radabstand ist $b=0{,}40\,\mathrm{m}$. Die Pose zu Beginn ist
+    $(x,y,\theta)=(1{,}00\,\mathrm{m},2{,}00\,\mathrm{m},0)$. Berechnen Sie die
+    neue Pose mit der Mittelpunktapproximation
+    $\Delta s=(\Delta s_R+\Delta s_L)/2$,
+    $\Delta\theta=(\Delta s_R-\Delta s_L)/b$ und
+    $\theta_\mathrm{neu}=\theta+\Delta\theta$.
+
+    \item \textbf{Encoderbasierte Radwege}\\
+    Beide Räder haben den Radius $r=0{,}05\,\mathrm{m}$ und einen Encoder mit
+    $500$ gezählten Flanken pro Radumdrehung. In einem Zeitschritt werden links
+    $80$ und rechts $100$ Flanken gemessen. Der Radabstand ist
+    $b=0{,}30\,\mathrm{m}$. Berechnen Sie die Radwege $\Delta s_L$ und
+    $\Delta s_R$, den Weg des Robotermittelpunkts und die Drehwinkeländerung.
+
+    \item \textbf{Gyro-Drift}\\
+    Ein Gyroskop hat einen konstanten Drehratenfehler von
+    $0{,}4^\circ/\mathrm{s}$. Wie groß ist der dadurch verursachte
+    Winkelfehler nach zwei Minuten, wenn die Drehrate integriert wird?
+\end{enumerate}
+
+\section*{Transferfragen}
+
+\begin{enumerate}[label=\textbf{T\arabic*.}, leftmargin=*]
+    \item Ein mobiler Roboter soll in einer bekannten Karte von A nach B fahren,
+    wobei statische Hindernisse umfahren werden müssen. Schlagen Sie einen
+    geeigneten globalen Planungsalgorithmus vor und erklären Sie kurz, welche
+    Rolle eine Heuristik spielt. Nennen Sie außerdem eine mögliche lokale
+    Bahnfolgeregelung.
+
+    \item Warum wächst der Fehler einer reinen Radencoder-Odometrie typischerweise
+    mit der Fahrstrecke? Nennen Sie zwei Möglichkeiten, die Drift zu begrenzen
+    oder zu korrigieren.
+
+    \item Ein Roboter besitzt Encoder, IMU und LiDAR. Skizzieren Sie, wie ein
+    Erweiterter Kalman-Filter (EKF) Messungen dieser Sensoren zur
+    Zustandsschätzung nutzen kann. Gehen Sie auf Vorhersage und Korrektur ein.
+
+    \item Für einen Roboterarm mit mehreren Drehgelenken soll die Lage des TCP
+    berechnet werden. Erklären Sie, wie DH-Parameter und homogene
+    Transformationsmatrizen dabei verwendet werden. Was bedeutet es, wenn die
+    Gelenkachsen oder Koordinatensysteme falsch eingezeichnet werden?
+
+    \item Wählen Sie für (a) eine schnelle Bewegung mit kleiner Kraft und
+    (b) eine Bewegung mit sehr großer Kraft je einen passenden Aktortyp aus
+    Pneumatik, Hydraulik oder Elektromotor. Begründen Sie die Auswahl und nennen
+    Sie für einen der Fälle einen möglichen Nachteil.
+\end{enumerate}
+
+\end{document}
