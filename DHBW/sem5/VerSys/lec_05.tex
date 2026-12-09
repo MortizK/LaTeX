@@ -1,0 +1,87 @@
+\documentclass[a4paper]{article}
+
+\newcommand{\docTitle}{Verteilte Systeme}
+
+\input{../preamble.tex}
+
+\title{\docTitle}
+\author{Moritz}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\lecture{2026-12-09}
+
+\section{Time and global states/ Synchronization}
+
+\subsection{Synchronizing Physical Clocks}
+
+Eine Uhr kann extern oder intern Synchronisiert werden. Bei Externen soll die Differenz max 1min behalten. Das bedeutet dass intern nach oben und unten eine Differenz von 1min erlaubt ist. Somit ist innerhalb des Systems die max Differenz 2min
+
+Wenn ich die Zeit von einem Server abfrage gibt dieser eine Zeit zwischen ankommen der Anfrage und abschicken der Abfrage zurück, somit kommt eine Ungenauigkeit dazu (Latenz und last des Servers)
+
+Mögliche Algorithmen:
+
+\begin{enumerate}
+    \item Cristian's Method - Oben
+    \item Berkeley Algorithm - Fragt alle nach der Uhrzeit, nimmt den Mittelwert und schickt Deltas an alle Partner (nur Interner Synchronisation)
+    \item Average Algorithm - Alle Knoten schicken einen Broadcast von Ihrer Uhrzeit, jeder Knoten nimmt dann den Durchschnitt von dem Empfangenen. Große Unterschieden lässt die Zeit stark schwingen.
+\end{enumerate}
+
+Das Network Time Protocol setzt diese Algorithmen ein um Zeit synchron zu halten:
+
+\begin{itemize}
+    \item Multicast Mode (~Average)
+    \item Procedure-call Mode (~Berkeley)
+    \item Symmetric Mode (~2x Crisian's)
+\end{itemize}
+
+Probleme mit Physical Clocks, die Auflösung und Genauigkeit.
+
+\subsection{Logical Clocks}
+
+Es geht darum die happens before vollständig aufzulösen.
+
+Mögliche Ansätze:
+
+\begin{itemize}
+    \item Lamport Timestamps - ist noch sehr einfach und reicht noch nicht um Problemkinder zu lösen.
+    \item Vector Clock cont. - S. 41 - Wir haben einen Vektor der Länge gleich der Anzahl an Prozessen. Nun gilt eine Happens Before nur wenn alle Positionen im Vektor größer sind als der andere. Bei Unterschiedlichen Ergebnissen pro Position bedeute Nebenläufigkeit.
+\end{itemize}
+
+\subsection{Global states}
+
+Hier gibt es aber Relevante Klausurinhalte
+
+Runs and Linearization, sowie Global State Predicates, Stability kommt nicht in der Klausur ran.
+
+\subsection{Chandy and Lamport 'snapshot' Algorithm}
+
+Funktioniert über Marker Nachrichten. (extra Kommunikation) Regeln auf S. 65
+
+Sendet Marker hin und her um einen Konsistenten Cut zu garantieren, weil diese Marker als Nachrichten gesendet werden und somit die Latenzen mitnimmt.
+
+Der Reale Zustand des Systems lässt sich nicht erfassen. Sondern nur einen anderen Zustand der Real nie existiert hat (Konsistenter Cut). Statt in dem Beispiel Geld und Äpfel zu loggen, könnten auch immer stacktraces geloggt werden, die Ergebnisse daraus gelten auch für den Finalen Zustand!
+
+\section{Klausur (Verhör)}
+
+Sinn und Zweck sollten wir in der Klausur erklären können. Durchführen sollten wir evtl.
+
+\know{Klausuraufgaben}{Sollten viel Auswendiglernen und auch manche Anwendungsaufgabe.
+
+Punkte pro Thema sind der Zeit entsprechend Verteilt. Gilt auch für die Labore.
+
+Klausurthemen:
+
+\begin{itemize} 
+    \item Einleitung 1 Theorie
+    \item Architektur
+    \item RPC RMI viel Schwerpunkt
+    \item Time and Global 1 Theorie
+\end{itemize}
+
+Welche Pattern machen Proxy und Trader? Was sind die Unterschiede? Antwort als Text, ggf. auch Skizze}
+
+\end{document}
