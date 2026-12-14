@@ -1,0 +1,451 @@
+\documentclass[a4paper]{article}
+
+\newcommand{\docTitle}{Maschinelle Lernen}  
+
+\input{../preamble.tex}
+
+\title{\docTitle}
+\author{Moritz}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\lecture{2026-12-11}
+
+\section{Wiederholung}
+
+\subsection{Signalverarbeitung}
+
+\begin{itemize}
+    \item Regression
+    \item Klassifikation
+\end{itemize}
+
+Lernbasierte Signalverarbeitung, es gibt kein Model, die Regeln werden anhand der Datenbeispielen gelernt.
+
+\subsubsection{Zusammenhänge}
+
+Das Kreismodell mit KI, ML, NN und DL (zusätzlich noch LLM)
+
+\subsection{Kapitel 2: ...}
+
+\subsubsection{Korrelation}
+
+Korrelation, Korrelationsanalyse, Korrelationskoeffizient
+
+\know{Korrelation im ML}{Im ML spielt die Korrelation insbesondere in der Datenvorverarbeitung (beispielsweise Redudanzreduzierung oder Merkmalsselektion) eine wichtige Rolle.}
+
+Korrelation (möglicherweise zufälliger Zusammenhang) vs. Kausalität (tatsächliche Abhängigkeit)
+
+\know{Merke}{Eine hohe Korrelation zweier Größen bedeutet nicht automatisch, dass ein kausaler Zusammenhang zwischen den Variablen vorhanden ist!}
+
+\subsubsection{Faltung}
+
+Faltung (1-dimensional oder mehrdimensional berechnet.)
+
+\know{Faltung im ML}{Im ML in Form von faltenden neuronalen Netzen (CNNs) wichtig, insb. für Bilddaten}
+
+\subsubsection{Optimierung}
+
+Optimierung: Finden der optimalen Gegebenheiten zur Lösung eines Problems.
+
+\know{Optimierung im ML mathematisch dargestellt:}{$$\underline{x}_{opt}=arg min f(\underline{x}), \underline{x} \in X$$}
+
+\subsubsection{Konvexe Optimierung}
+
+Konvexe Optimierung - Innerhalb von Konvexen Problemen können wir ein Globales Optimum finden.
+
+Bedingungen für Konvexität:
+
+\begin{itemize}
+    \item Konvexe Regionen (Suchräume): zusammenhängend, alle Punkte lassen sich mit einer innerhalb der Region liegende Linie direkt verbinden.
+    \item Konvexe Funktionen: direkte Verbindungslinie zwischen zwei Punkten auf der Funktion liegt immer oberhalb der Funktion.
+\end{itemize}
+
+\subsection{Kapitel 3: Allgemeiner Aufgabe von ML-Systemen}
+
+Aufbau:
+
+\begin{enumerate}
+    \item Objekt
+    \item Sensor
+    \item Datenvorverarbeitung
+    \item (MerkmalsExtraktion)
+    \item Klassifizierung/ Regression
+    \item Output
+\end{enumerate}
+
+\subsubsection{Klassifikation vs. Regression}
+
+Klassifikation: Das ML-System lernt, jedem Datenpunkt x aus Datenset D einer Klasse c, repräsentiert durch eine natürliche Zahl
+
+Regression: ...
+
+\subsubsection{Geeignete Daten müssen:}
+
+\begin{itemize}
+    \item repräsentativ für das zu lösende Klassifikationsproblem sein
+    \item divers genug sein, um möglichst allgemeine Klassifikationsregeln zu lernen
+    \item ...
+    \item ...
+\end{itemize}
+
+Überwachtes (Kapitel 5) vs. unüberwachtes Lernen (Kapitel 6)
+
+(Teilüberwachtes lernen)
+
+\subsubsection{Merkmale}
+
+Definition: 
+
+Skalierung: 
+
+\subsubsection{Entscheidungsgrenzen, Underfitting und Overfitting}
+
+\begin{itemize}
+    \item Zu trivial $\implies$ Daten werden zu schlecht getrennte $\implies$ Underfitting
+    \item ZU komplex $\implies$ Neue Daten nicht gut einzuordnen $\implies$ Overfitting
+\end{itemize}
+
+\know{Ziel fpr die Entscheidungsgrenze:}{Kompromiss: Weder zu einfach, noch zu komplex $\implies$ gute Generalisierung}
+
+\subsubsection{Merkmalsreduktion}
+
+Rechenleistung und Overfitting abwägen.
+
+\begin{enumerate}
+    \item Merkmalstransformation: Merkmalsraum wird in neuen Raum niedriger Dimension transformiert.
+    \item Merkmalsselektion: optimale Untermenge der extrahierten Merkmale
+\end{enumerate}
+
+\subsubsection{Trainingsablauf}
+
+\begin{enumerate}
+    \item Datenset splitten (Trainings set und Testset dürfen keine Schnittmenge haben)
+    \item Model trainieren (ggf. Hyperparameter optimieren)
+    \item Modell testen
+    \item Testergebnisse evaluieren (evtl. neu oder weiter trainieren, Schritt 2)
+    \item Deployment
+\end{enumerate}
+
+Training vs. Einsatz eines Modells (Sie haben unterschiedliche Inputs und Outputs)
+
+\subsubsection{Traininfsphasen}
+
+\begin{enumerate}
+    \item Training: Trainingsfehler zu minimieren
+    \item Test: Generalisierungsfähigkeit zu überprüfen
+    \item Deployment: Verwendung für Klassifikation von neuen Daten
+\end{enumerate}
+
+\subsubsection{Evaluation (Test)}
+
+Auswahl der passenden Metrik: abhängig von der Datenlage und Klassifikationsaufgabe:
+
+\begin{itemize}
+    \item Ausbalaciertes Datenset?
+    \item Sind False-positives oder False-negatives schlimmer oder gleich schlimm?
+    \item Spezielle Anforderungen der Aufgabe? (z.B. Einbezug von Umgebung bei Segmentierungsaufgaben)
+\end{itemize}
+
+Kreuzvalidierung
+
+Konfusionsmatrix (sehr wichtig): zeigt Verwechslungen zwischen Klassen.
+
+\subsection{Kapitel 4: Entscheidungstheorie nach Bayes}
+
+Klassifikation mittels Bayes'schen Wahrscheinlichkeitsrechnung.
+
+Hierzu müssen wir die Wahrscheinlichkeiten, Wahrscheinlichkeitsdichteverteilungen sowie Loss (Kosten von Fehlklassifikationen) sind mindestens Teilweise bekannt.
+
+\subsubsection{Minimum Bayesian Risks}
+
+Spezialfälle:
+
+\begin{enumerate}
+    \item Maximum A Posteriori: Setze 0/1-Loss vorraus
+    \item Maximum Likelihood: Setze 0/1-Loss vorraus und $P(w_j) = 1 / c$
+\end{enumerate}
+
+\subsection{Kapitel 5: Überwachtes Lernen}
+
+\subsubsection{Bayes Plug-In}
+
+\textbf{Naive Bayes}
+
+...
+
+\textbf{Gaussian Mixture Model}
+
+Idee: lineare Kombination gaußförmiger Wahrscheinlichkeitsdichtefunktion nutzen
+
+\subsubsection{Template Matching}
+
+Abstandsmetriken:
+
+\begin{itemize}
+    \item Euklidische
+    \item Manhatten
+\end{itemize}
+
+Ansätze:
+
+\begin{itemize}
+    \item Nearest Mean (nur lineare Klassifikation)
+    \item k-Nearest Neighbor (Wähle die Klasse von den meisten Nachbarn, kann auch nicht lineare Klassifikation)
+\end{itemize}
+
+\subsubsection{Support Vector Machine}
+
+\subsubsection*{Hard-Margin Support Vector Machine}
+
+Grundidee: Maximum-Margin-Optimierung
+
+\subsubsection*{Soft-Margin Support Vector Machine}
+
+Erlaubt Trainingsfehler > 0 (in geringem Umfang)
+
+Hat noch Fehlergewicht $C$ und Schlupfvariable $\psi$
+
+Beide (Hard und Soft) haben nur lineare Trennebenen.
+
+2 Möglichekeiten für nicht-lineare Trennebenen:
+
+\begin{enumerate}
+    \item Feature-Mapping: ...
+    \item Kernel-Trick: ...
+\end{enumerate}
+
+\subsubsection*{Multi-class Support Vector Machine}
+
+\begin{enumerate}
+    \item One vs. one: Training einer SVM pro mögliche Kombination zweier Klassen, Entscheidung über Max Voting
+    \item One vs. all: ...
+\end{enumerate}
+
+\subsubsection{Entscheidungsbäume}
+
+Es wird solange gesplitted, bis "reine" Blätter erreicht werden. Reinheit durch Gini-Index oder Entropie
+
+Diese sind Overfitting-geneigt. Dies kann eingeschränkt werden, indem Äste mit geringen Informationsgewinn, abgeschnitten werden.
+
+\subsubsection{Random Forest}
+
+Kombination vieler Entscheidungsbäume zu einem Ensemble-Klassifikator.
+
+Jeder Baum wird mit einem Zufälligem Sub-Datenset trainiert.
+
+Und dann ein Mehrheitsentscheid (Klassifikation) oder Mittelwert (Regression)
+
+\subsection{Kapitel 6: Unüberwachtes Lernen}
+
+Haben wir als Aufzeichnung bekommen. (habe ich noch nicht gemacht. Bleibt relativ Oberflächig)
+
+\subsubsection{Clustering}
+
+\begin{itemize}
+    \item k-Means (Random Cluster-Mittelpunkte beinflussen Konvergenz und Performance stark)
+    \item Fuzzy c-Means (weichere Entscheidung gegenüber k-Means)
+\end{itemize}
+
+Cluster-Anzahl in Realität oft unbekannt, Outlier-Sensitiv
+
+\subsubsection{Komponentenanalyse}
+
+Beispiele:
+
+\begin{itemize}
+    \item Principal Component Analysis: Hauptachsentransformation der Merkmale
+    \item Indipendent Component Analyse: Aufteilung multivariater Signale in additive ...
+\end{itemize}
+
+\subsection{Kapitel 7: Deep Learning}
+
+Unterschied zu Kapitel 5 und 6: Die Neuronale Netze lernen meist eigenständig wie/ was die Eingabedaten am besten repräsentieren.
+
+\subsubsection{Aufbau}
+
+Input Layer, Hidden Layer und Output Layer
+
+\subsubsection{Feedforward Neural Network}
+
+Besteht aus vollvernetzten Schichten. Hat keine Shortcuts und keine Feedbacks!
+
+\subsubsection{Aufbaue künstliches Neuron}
+
+Neuron und Aktivierungsfunktion (Diese beeinflussen das Trainingsverhalten)
+
+\subsubsection{Aktivierungsfunktion}
+
+Nichtlinearität, Differenzierbarkeit, einfache Berechenbarkeit.
+
+Die Nichtlinearität ist wichtig, da sonst nur Lineare Zusammenhänge gelernt werden können und die Hidden-Layers unnötig werden.
+
+\subsubsection{Wichtige Hyperparamter: Loss und Optimizer}
+
+Loss:
+
+\begin{itemize}
+    \item ...
+\end{itemize}
+
+Optimizer:
+
+\begin{itemize}
+    \item Bestimmt, wie Gewichte während des Trainings angepasst werden, um Loss Funktion zu minimieren
+    \item ...
+\end{itemize}
+
+\know{Merke}{Die wahl von passendem Loss/Optimizer beeinflusst Performance des NN extrem!}
+
+\subsubsection{Tiefe neuronale Netze}
+
+Tief ab: $L \geq 3$ (mindestens 2 Hidden Layer)
+
+\know{Achtung}{Tiefe NN funktionieren nur, wenn ausreichend Trainingsdatenverfügbar sind. Sonst droht schnell starkes Overfitting!}
+
+\subsubsection{Backpropagation}
+
+Der Output bewertet wie gut die eigentlichen Gewichte sind. So kann Backpropagation genutzt werden um die Gewichte auf dem Rückweg zu updaten.
+
+Das Update hängt von dem Beitrag zum Loss ab.
+
+\subsubsection{Epochen und Batches}
+
+Batches sind die Größe der Trainingszeiten (da wir am RAM limitiert sind), Zudem gibt es einen Sweet-Spot.
+
+Eine Epoche ist ein Trainingszyklus des NN.
+
+\subsubsection{Weitere Traninsparameter}
+
+\begin{itemize}
+    \item Input Scaling: z.B. mit z-Score
+    \item Batch Normalization: 
+    \item Parameter-Initialisierung: 
+    \item Regularisierungsmethoden: 
+\end{itemize}
+
+\subsubsection{Convolutional Neural Networks (CNN)}
+
+Sind gut geeignet für Klassifikation/ Regression, aber nicht für Merkmale/ lokale Muster (Hierarchies Lernen)
+
+Wichtige Eigenschaften:
+
+\begin{itemize}
+    \item ...
+\end{itemize}
+
+Verschiedene Parameter:
+
+\begin{itemize}
+    \item Zero-Padding: Behält die Originalgröße der Daten
+    \item Stride: Schrittgröße des Kernels (Bestimmt Downsampling)
+    \item Dilation: ...
+\end{itemize}
+
+\subsubsection{Aufbau CNN}
+
+\begin{enumerate}
+    \item Merkmalsextraktion: Durch kombination von Faltungsschichten
+    \item Klassifikation: Reshaping in 1D-Vektor durch Flattening Layer, anschließend Klassifikation durch vollvernetzter Schicht
+\end{enumerate}
+
+\subsubsection{Autoencoder}
+
+Nutzt ein "bottelneck" im NN um mittels encoder und decoder die Ähnlichkeit zu messen. Diese Ähnlichkeit ist dann die Metrik wie gut der Autoencoder ist.
+
+\subsubsection{Gernerative Modelle}
+
+Diskirminative vs. generative Modelle: 
+
+\begin{itemize}
+    \item Generative Modelle können aus dem gelerntem neue Daten erzeugen. 
+    \item Diskriminative Modelle erlenen nur Entscheidungsgrenzen.
+\end{itemize}
+
+\subsubsection{Variational Autoencoder}
+
+Im Training wird im Latent Space statt Merkmalen Datenverteilung gelernt
+
+Kann auch Neue Daten Generieren.
+
+\subsubsection{Generative Adversarial Networks}
+
+Es wird ein Cops and Bandits erstellt. Zwei Rollen die Gegeneinander trainiert werden.
+
+Einer versucht zu fälschen, der andere versucht Fälschungen von echten Daten zu unterscheiden.
+
+\subsubsection{Recurrent Neural Networks}
+
+Besitzen zusätzlich noch eine zeitliche Dimension (geeignet für z.B. Sprache)
+
+\textbf{Long Short Term Memory Networks} ...
+
+\subsubsection{Unterschiede zwischen Merkmalsbasiertes Machine Learning vs. Deep Learning}
+
+Auf S.60 der Wiederholung-Präsentation
+
+\newpage
+\section{Alte Prüfungsaufgaben}
+
+Stand December 15, 2022
+
+Tendenziell gibt es eher zu viele Aufgaben in einer Klausur.
+
+Wir dürfen 1DIN A4 Doppelt beschreiben mitnehmen.
+
+\subsection{Aktivierungsfunktionen} 
+
+Geben Sie für die folgende Aktivierungsfunktionen an, in welcher Typ von Layer eines neuronalen Netzes sie typischerweise verwendet werden:
+
+\begin{enumerate}
+    \item tanh - hidden Layer
+    \item Sigmoid - Klassifikationsschicht
+    \item ReLU - hidden Layer
+    \item Softmax - Klassifikationsschicht
+    \item Identität - Regressionsschicht
+\end{enumerate}
+
+\subsection{Merkmalsreduktion}
+
+Welche Aussagen zur Merkmalsreduktion im maschinellen Lernen sind wahr, welche falsch?
+
+\begin{enumerate}
+    \item Principal Component Analysis wird zur Merkmalsselektion genutzt - falsch
+    \item Merkmalstransformation erhalten die Bedeutung einzelner Merkmale - falsch
+    \item Beim Stochastic Proximity Embedding handelt es sich um eine Merkmalstransformation - wahr
+    \item Neuronale Netze können trainiert werden, um die besten Merkmale aus einer Merkmalsmatrix zu identifizieren - wahr
+    \item Bei einer sehr großen Anzahl an Merkmalen ist Brute-Force-Selektion das Mittel der Wahl - falsch
+    \item (In der Prüfung gibt es noch mehr als 5 Fragen)
+\end{enumerate}
+
+\subsection{Entscheidungstehorie nach Bayes}
+
+Geben Sie an, welche Bedingungen erfüllt werden mpssen, damit aus einem Minimum-Bayesian-Risk-Klassifikatior ein Maximum-Likelihood.Klassifikator wird.
+
+Antwort: 0/1-Loss und $P(w_j) = 1 / c$
+
+\subsection{k-Means}
+
+\begin{enumerate}
+    \item[a.] Erläutern Sie kurz die Funktionsweise des Algorithmus
+    
+    \begin{enumerate}
+        \item[1.] Wähle zufällige k Samples als initale Clustermittelpunkte
+        \item[2.] Berechne Abstand aller Smaples zu den Mittelpunken und ordne sie dem jeweils nächsten zu.
+        \item[3.] Berechne die Mittelpunkte der neuen Cluster
+        \item[4.] Wiederhole 2./3. bis sich nichts mehr ändert.
+    \end{enumerate}
+    
+    \item[b.] Wie funktioniert die Klassifikator-Initialisierung bei k-Means++?
+    
+    Statt alle Mittelpunkte zufällig zu wählen, wird nur der 1. komplett zufällig gewählt. Für den Rest wird die Quaswahlwahrscheinlichekti mit dem Abstand zum 1. gewichtet.
+    \item[c.] Was ist der Unterschied zwischen k-Means und dem Fuzzy-c-means-Klassifikator?
+    
+    Statt einer harten Entscheidung fpr eine Klasse gibt es beim Fuzzy-c-Means als Ergebnis eine Zugehörigkeitswahrscheinlichkeit zu allen Klassen.
+\end{enumerate}
+
+\end{document}
