@@ -20,8 +20,8 @@
 
 - [x] Verteilte Systeme - Thema für Hausarbeit: Starlink?
 - [ ] Verteilte Systeme - Hausarbeit überarbeiten.	
-- [ ] Verteilte Systeme - Klausur Lernen
-- [ ] Maschinelles Lernen - Klausur Lernen
-- [ ] Grundlagen KI - Programm fertigstellen (MVP)
+- [x] Verteilte Systeme - Klausur Lernen
+- [x] Maschinelles Lernen - Klausur Lernen
+- [x] Grundlagen KI - Programm fertigstellen (MVP)
 - [ ] Grundlagen KI - Program Finalisieren und Verstehen
 - [ ] Interaktive Systeme - Heuristische Evaluierung von einer Webseite		
