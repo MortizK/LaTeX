@@ -8,12 +8,25 @@
 \usepackage{graphicx}
 \renewcommand{\verticaldocinfo}{}
 
+\definecolor{screeningAccent}{HTML}{B1004F}
+\definecolor{screeningInk}{HTML}{111111}
+\definecolor{screeningPaper}{HTML}{F9F9F9}
+\hypersetup{urlcolor=screeningAccent}
+\newcommand{\accentlabel}[1]{\textbf{#1}}
+\newcommand{\colorswatch}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \fcolorbox{black!35}{#1}{\rule{0pt}{0.8em}\hspace{0.95em}}%
+  \,\texttt{#2}%
+  \endgroup
+}
+
 \title{Heuristische Bewertung der Mammographie-Screening-Website\\
        \large Dialoggestaltung und Informationsdarstellung}
 \author{Moritz}
 \date{Prüfstand: 30. Dezember 2026}
 
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2pt}
 \setlength{\parindent}{0pt}
 \setlist{nosep}
 \renewcommand{\arraystretch}{1.05}
@@ -24,7 +37,7 @@
 
 \section{Ziel, Methode und Abgrenzung}
 
-Untersucht wird die vom Dozenten bestätigte Website des Mammographie-Screenings Schleswig-Holstein [1]. Die heuristische Prüfung bewertet nicht die Website allgemein, sondern einen einzelnen Informations-Use-Case: Eine 47-jährige zukünftige Nutzerin möchte klären, ab wann sie voraussichtlich am Screening teilnehmen und einen Termin vereinbaren kann.
+Die Website des Mammographie-Screenings Schleswig-Holstein wurde vom Dozenten bestätigt [1]. Die heuristische Prüfung bewertet nicht die Website allgemein, sondern einen einzelnen Informations-Use-Case: Eine 47-jährige zukünftige Nutzerin möchte klären, ab wann sie voraussichtlich am Screening teilnehmen und einen Termin vereinbaren kann.
 
 Die Prüfung folgt einer aufgabenbezogenen heuristischen Durchsicht: Zuerst wird der Informationsweg von der Startseite über „Aktuelle Informationen“ bis zum dort verlinkten Gemeinsamen Bundesausschuss (G-BA) betrachtet. Anschließend werden die Dialoggestaltung nach DIN EN ISO 9241-110 [3] und die im Bewertungsbogen genannten Kriterien zur Informationsdarstellung auf denselben Ablauf angewendet. Die öffentliche Hilfe des Online-Terminmanagements wird nur zum Abgleich von Informationen herangezogen. Die eingeloggte Terminverwaltung wird nicht betreten; Einladung, Login-ID, PIN und Gesundheitsdaten werden weder erhoben noch verwendet.
 
@@ -34,11 +47,11 @@ Die Wahl dieses Hauptfalls ist eine methodische Abgrenzung: Die Informationssuch
 
 \section{Nutzerinnen, Anforderungen und Persona}
 
-\textbf{Persona 1 -- eingeladene Teilnehmerin:} 54 Jahre, Lehrerin, hat eine Einladung erhalten. In einer kurzen Befragung berichtete sie, das Umbuchen eines Mammographie-Termins sei intuitiv und problemlos gewesen. Es habe jedoch nur wenige Alternativtermine gegeben, die überwiegend vormittags lagen. Weitere persönliche Eigenschaften oder Gesundheitsangaben sind nicht bekannt.
+\accentlabel{Persona 1 -- eingeladene Teilnehmerin:} 54 Jahre, Lehrerin, hat eine Einladung erhalten. In einer kurzen Befragung berichtete sie, das Umbuchen eines Mammographie-Termins sei intuitiv und problemlos gewesen. Es habe jedoch nur wenige Alternativtermine gegeben, die überwiegend vormittags lagen. Weitere persönliche Eigenschaften oder Gesundheitsangaben sind nicht bekannt.
 
-\textbf{Persona 2 -- zukünftige Nutzerin:} 47 Jahre; die Ausweitung auf ihre Altersgruppe ist angekündigt, aber noch nicht in Kraft. Sie möchte wissen, ab wann sie teilnehmen kann, wann Terminvereinbarungen möglich werden und ob sie auf eine persönliche Einladung warten muss. Die Persona ist hypothetisch; technische Fähigkeiten, Gesundheitszustand und weitere Merkmale werden nicht unterstellt.
+\accentlabel{Persona 2 -- zukünftige Nutzerin:} 47 Jahre; die Ausweitung auf ihre Altersgruppe ist angekündigt, aber noch nicht in Kraft. Sie möchte wissen, ab wann sie teilnehmen kann, wann Terminvereinbarungen möglich werden und ob sie auf eine persönliche Einladung warten muss. Die Persona ist hypothetisch; technische Fähigkeiten, Gesundheitszustand und weitere Merkmale werden nicht unterstellt.
 
-\textbf{Anforderungen im Hauptfall:} Die Nutzerin braucht eine klare Trennung zwischen gegenwärtiger und künftiger Altersberechtigung, ein verständliches voraussichtliches Startdatum und eine eindeutige Aussage dazu, wie und ab wann sie einen Termin vereinbaren kann. Ihr Informationsziel ist erreicht, wenn sie diese drei Punkte korrekt wiedergeben kann. Eine Buchung gehört nicht zum Prüfungsumfang.
+\accentlabel{Anforderungen im Hauptfall:} Die Nutzerin braucht eine klare Trennung zwischen gegenwärtiger und künftiger Altersberechtigung, ein verständliches voraussichtliches Startdatum und eine eindeutige Aussage dazu, wie und ab wann sie einen Termin vereinbaren kann. Ihr Informationsziel ist erreicht, wenn sie diese drei Punkte korrekt wiedergeben kann. Eine Buchung gehört nicht zum Prüfungsumfang.
 
 Für die 54-Jährige ist die Terminänderung bekannt; ihre Einzelrückmeldung belegt keine allgemeine Uhrzeitenpräferenz und keinen konkret erfolgreichen Alternativtermin. Der zeitliche und organisatorische Informationsbedarf der 47-Jährigen bildet den einzigen Untersuchungsfall.
 
@@ -52,19 +65,19 @@ Der geprüfte Weg umfasst drei Schritte: aktuelle Altersgrenze wahrnehmen, den I
 
 Die Startseite sagt, das Screening werde voraussichtlich ab dem 1. August 2027 auf Frauen von 45 bis 49 Jahren ausgeweitet. Termine für diese Gruppe könnten aus technischen Gründen „erst nach dem 1. August 2027“ vereinbart werden [1]. Der G-BA formuliert den Beginn dagegen als „voraussichtlich ab“ diesem Datum und erklärt, dass Frauen sich dann selbst bei einer Zentralen Stelle für einen Termin anmelden können. Persönliche Einladungen sollen voraussichtlich ab dem 1. Januar 2028 versendet werden [2]. Das beantwortet die Frage, ob eine Einladung zwingende Voraussetzung für die erste Terminvereinbarung ist. „Erst nach“ und „ab“ sind jedoch nicht deckungsgleich; die genaue Grenze bleibt auf der SH-Seite unklar.
 
-\textbf{Erfolgskriterium:} Die Nutzerin kann am Ende (1) den angekündigten Altersbereich 45--49, (2) den erwarteten Beginn der Selbstanmeldung und (3) den späteren Beginn persönlicher Einladungen voneinander unterscheiden. Es wird kein Datum als garantiert dargestellt.
+\accentlabel{Erfolgskriterium:} Die Nutzerin kann am Ende (1) den angekündigten Altersbereich 45--49, (2) den erwarteten Beginn der Selbstanmeldung und (3) den späteren Beginn persönlicher Einladungen voneinander unterscheiden. Es wird kein Datum als garantiert dargestellt.
 
 \section{Heuristische Prüfung: Dialoggestaltung}
 
-\textbf{Aufgabenangemessenheit.} Dieses Prinzip verlangt, dass der Dialog die Aufgabe ohne unnötige Schritte unterstützt. Die aktuelle Information steht auf der Startseite unter einer passenden Rubrik; der G-BA-Link führt unmittelbar zu Details über Anmeldung und Einladung. Der relevante Inhalt liegt aber unterhalb der Einstiegsüberschrift und der Service-Kacheln. Die Antwort ist auffindbar, jedoch nicht im ersten sichtbaren Bereich. Für das Ziel, den Startzeitpunkt zu erfahren, ist der externe Link hilfreich; für die Kernaussage „ab welchem Datum?“ entstehen durch die abweichende Formulierung vermeidbare Unsicherheit. Suchzeit wurde nicht gemessen.
+\accentlabel{Aufgabenangemessenheit.} Dieses Prinzip verlangt, dass der Dialog die Aufgabe ohne unnötige Schritte unterstützt. Die aktuelle Information steht auf der Startseite unter einer passenden Rubrik; der G-BA-Link führt unmittelbar zu Details über Anmeldung und Einladung. Der relevante Inhalt liegt aber unterhalb der Einstiegsüberschrift und der Service-Kacheln. Die Antwort ist auffindbar, jedoch nicht im ersten sichtbaren Bereich. Für das Ziel, den Startzeitpunkt zu erfahren, ist der externe Link hilfreich; für die Kernaussage „ab welchem Datum?“ entstehen durch die abweichende Formulierung vermeidbare Unsicherheit. Suchzeit wurde nicht gemessen.
 
 \emph{Bewertung: teilweise erfüllt.} Der öffentliche Weg enthält passende Inhalte und einen sachlich passenden Link; die Nutzerin muss jedoch scrollen und für den vollständigen Handlungsweg die Website verlassen. Die zusätzliche Suche ist plausibel, aber nicht zeitlich gemessen.
 
-\textbf{Selbstbeschreibungsfähigkeit.} Das System sollte seinen Zustand und den nächsten Schritt verständlich machen. Die SH-Seite benennt die Altersgruppe, das voraussichtliche Startdatum und die technische Einschränkung ausdrücklich. Das Wort „voraussichtlich“ macht die zeitliche Unsicherheit sichtbar. Den konkreten Anmeldeweg erläutert die SH-Seite jedoch nicht selbst; dafür muss die Nutzerin den G-BA-Link öffnen. Der Dialog ist daher für die Ankündigung weitgehend selbsterklärend, für die nächste Handlung erst mit dem Link vollständig.
+\accentlabel{Selbstbeschreibungsfähigkeit.} Das System sollte seinen Zustand und den nächsten Schritt verständlich machen. Die SH-Seite benennt die Altersgruppe, das voraussichtliche Startdatum und die technische Einschränkung ausdrücklich. Das Wort „voraussichtlich“ macht die zeitliche Unsicherheit sichtbar. Den konkreten Anmeldeweg erläutert die SH-Seite jedoch nicht selbst; dafür muss die Nutzerin den G-BA-Link öffnen. Der Dialog ist daher für die Ankündigung weitgehend selbsterklärend, für die nächste Handlung erst mit dem Link vollständig.
 
 \emph{Bewertung: überwiegend erfüllt für das „Wann“, teilweise für das „Wie“.} Die Datumsangabe und die Einschränkung sind explizit; der Weg zur Selbstanmeldung wird erst auf der verlinkten Seite beschrieben.
 
-\textbf{Erwartungskonformität.} Aus der Aufgabe folgen konkrete Erwartungen: Die öffentlichen Seiten sollen dieselbe Altersgruppe nennen und den nächsten Schritt zur Anmeldung bzw. Einladung klar machen. Die Rubrik „Aktuelle Informationen“ ist ein plausibler Ort, und der Link ist als G-BA-Information bezeichnet. Eine öffentliche Hilfe des Online-Terminmanagements nennt allerdings eine Altersgrenze vom 50. Geburtstag bis zum Tag vor dem 70. Geburtstag, während Startseite und G-BA 50 bis 75 Jahre nennen [1, 2, 5]. Für Nutzerinnen, die den verlinkten Terminservice weiter erkunden, wirkt das widersprüchlich. Die Kalenderhilfe sollte aktualisiert oder mit einem eindeutigen Stand versehen werden.
+\accentlabel{Erwartungskonformität.} Aus der Aufgabe folgen konkrete Erwartungen: Die öffentlichen Seiten sollen dieselbe Altersgruppe nennen und den nächsten Schritt zur Anmeldung bzw. Einladung klar machen. Die Rubrik „Aktuelle Informationen“ ist ein plausibler Ort, und der Link ist als G-BA-Information bezeichnet. Eine öffentliche Hilfe des Online-Terminmanagements nennt allerdings eine Altersgrenze vom 50. Geburtstag bis zum Tag vor dem 70. Geburtstag, während Startseite und G-BA 50 bis 75 Jahre nennen [1, 2, 5]. Für Nutzerinnen, die den verlinkten Terminservice weiter erkunden, wirkt das widersprüchlich. Die Kalenderhilfe sollte aktualisiert oder mit einem eindeutigen Stand versehen werden.
 
 \emph{Bewertung: teilweise erfüllt.} Die Rubrik und der Link entsprechen einer plausiblen Erwartung, die abweichenden Altersangaben und Datumsformulierungen auf verwandten Seiten beeinträchtigen jedoch die Konsistenz.
 
@@ -72,17 +85,24 @@ Die Startseite sagt, das Screening werde voraussichtlich ab dem 1. August 2027 a
 
 \section{Heuristische Prüfung: Informationsdarstellung}
 
-\noindent
 \begin{minipage}[t]{0.52\textwidth}
 \vspace{0pt}
-\textbf{Visuelle Hierarchie.} Die visuelle Hierarchie soll die für die Aufgabe wichtige Information schnell erkennbar machen. Die Einstiegsüberschrift betont den aktuellen Altersbereich 50--75. Die Information zur Erweiterung folgt weiter unten unter „Aktuelle Informationen“ und ist dort einer untergeordneten Überschrift zugewiesen. Das ist für eine 47-Jährige zunächst weniger auffällig. Innerhalb des Informationsblocks ist die künftige Altersgruppe dagegen klar als Überschrift gesetzt und die Buchungsbedingung fett hervorgehoben [1]. Die Abbildung rechts belegt diese interne Hierarchie; ihre Position auf der längeren Startseite ist zusätzlich im Szenario beschrieben.
+\accentlabel{Visuelle Hierarchie.} Die visuelle Hierarchie soll die für die Aufgabe wichtige Information schnell erkennbar machen. Die Einstiegsüberschrift betont den aktuellen Altersbereich 50--75. Die Information zur Erweiterung folgt weiter unten unter „Aktuelle Informationen“ und ist dort einer untergeordneten Überschrift zugewiesen. Das ist für eine 47-Jährige zunächst weniger auffällig. Innerhalb des Informationsblocks ist die künftige Altersgruppe dagegen klar als Überschrift gesetzt und die Buchungsbedingung fett hervorgehoben [1]. Die Abbildung rechts belegt diese interne Hierarchie; ihre Position auf der längeren Startseite ist zusätzlich im Szenario beschrieben.
 
-\textbf{Gruppierung und Abstände.} Zusammengehörige Inhalte sollen erkennbar zusammenstehen. Im Informationsblock folgen aktueller Stand, beschlossene Erweiterung und Buchungsgrenze in getrennten Absätzen. Die stärkere Hervorhebung der Buchungsbedingung hilft, die Einschränkung von der allgemeinen Ankündigung zu unterscheiden. Die Absätze machen den Zusammenhang gut sichtbar; die zeitliche Unterscheidung könnte noch schneller erfassbar sein, wenn „derzeit“ und „ab voraussichtlich“ auch typografisch als zwei Zustände markiert würden.
+\accentlabel{Gruppierung und Abstände.} Zusammengehörige Inhalte sollen erkennbar zusammenstehen. Im Informationsblock folgen aktueller Stand, beschlossene Erweiterung und Buchungsgrenze in getrennten Absätzen. Die stärkere Hervorhebung der Buchungsbedingung hilft, die Einschränkung von der allgemeinen Ankündigung zu unterscheiden. Die Absätze machen den Zusammenhang gut sichtbar; die zeitliche Unterscheidung könnte noch schneller erfassbar sein, wenn „derzeit“ und „ab voraussichtlich“ auch typografisch als zwei Zustände markiert würden.
 
-\textbf{Lesbarkeit und Kontrast.} DevTools zeigen für die Überschrift \#111 (18,21\,px, Gewicht 500) und den Buchungshinweis \#b1004f (16,8\,px, 600); beide gelten als normal großer Text und benötigen nach WCAG 2.2 mindestens 4,5:1 [7]. Die Elementhintergründe sind transparent; DevTools weist deshalb keinen Kontrastwert aus. Nur bedingt gegen den Body-Hintergrund \#f9f9f9 berechnet ergeben sich 17,94:1 bzw. 6,69:1. Das ist kein belastbarer Konformitätsnachweis, da der effektive Hintergrund nicht sicher bestimmt wurde. Ein vollständiger Barrierefreiheitstest fand nicht statt [6, 7].
+\accentlabel{Lesbarkeit und Kontrast.} DevTools zeigen für die Überschrift (18,21\,px, Gewicht 500) und den Buchungshinweis (16,8\,px, 600) die folgenden Vorder- und Hintergrundfarben:
+
+\smallskip
+\colorswatch{screeningInk}{\#111}\quad
+\colorswatch{screeningAccent}{\#b1004f}\quad
+\colorswatch{screeningPaper}{\#f9f9f9}
+
+\smallskip
+Beide Texte gelten als normal groß und benötigen nach WCAG 2.2 mindestens 4,5:1 [7]. Die Elementhintergründe sind transparent; DevTools weist deshalb keinen Kontrastwert aus. Nur bedingt gegen den Body-Hintergrund berechnet ergeben sich 17,94:1 bzw. 6,69:1. Das ist kein belastbarer Konformitätsnachweis, da der effektive Hintergrund nicht sicher bestimmt wurde. Ein vollständiger Barrierefreiheitstest fand nicht statt [6, 7].
 
 \raggedright
-\textbf{Mobile Darstellung.} Chrome-Emulation (400\,×\,704\,px): Inhalte im Accessibility-Tree vorhanden, Screenshot der Geräteansicht leer. Die mobile Darstellung ist visuell nicht zuverlässig bewertbar.
+\accentlabel{Mobile Darstellung.} Chrome-Emulation (400\,×\,704\,px): Inhalte im Accessibility-Tree vorhanden, Screenshot der Geräteansicht leer. Die mobile Darstellung ist visuell nicht zuverlässig bewertbar.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.44\textwidth}
 \vspace{0pt}
@@ -98,13 +118,14 @@ Die Startseite sagt, das Screening werde voraussichtlich ab dem 1. August 2027 a
 
 \section{Usability-Bewertung und Belege}
 
-\textbf{Effektivität.} Die SH-Startseite beantwortet, dass eine Erweiterung auf 45- bis 49-Jährige geplant ist und die Terminvereinbarung erst im Umfeld des genannten Startdatums möglich wird. Der G-BA-Link ergänzt Selbstanmeldung und späteren Einladungsversand. Damit lässt sich das Informationsziel mit den öffentlichen Seiten grundsätzlich erreichen. Die Abweichung „erst nach“/„ab“ sowie die widersprüchliche Altersgrenze der Kalenderhilfe mindern jedoch die Eindeutigkeit. Ob Nutzerinnen die Angaben tatsächlich richtig verstehen, wurde nicht mit weiteren Personen getestet. Das Ziel, einen konkreten geeigneten Termin zu buchen, ist ausdrücklich nicht Teil dieser Bewertung.
+\accentlabel{Effektivität.} Die SH-Startseite beantwortet, dass eine Erweiterung auf 45- bis 49-Jährige geplant ist und die Terminvereinbarung erst im Umfeld des genannten Startdatums möglich wird. Der G-BA-Link ergänzt Selbstanmeldung und späteren Einladungsversand. Damit lässt sich das Informationsziel mit den öffentlichen Seiten grundsätzlich erreichen. Die Abweichung „erst nach“/„ab“ sowie die widersprüchliche Altersgrenze der Kalenderhilfe mindern jedoch die Eindeutigkeit. Ob Nutzerinnen die Angaben tatsächlich richtig verstehen, wurde nicht mit weiteren Personen getestet. Das Ziel, einen konkreten geeigneten Termin zu buchen, ist ausdrücklich nicht Teil dieser Bewertung.
 
-\textbf{Effizienz.} Der Weg besteht aus der Startseite, dem Auffinden des weiter unten stehenden Informationsblocks und gegebenenfalls einem Wechsel zum G-BA. Das ist für ein Informationsziel überschaubar, verlangt aber Scrollen und bei der Frage nach dem Anmeldeweg einen Seitenwechsel. Zeit- oder Klickzahlen wurden nicht erhoben; die Einschätzung bleibt qualitativ.
+\accentlabel{Effizienz.} Der Weg besteht aus der Startseite, dem Auffinden des weiter unten stehenden Informationsblocks und gegebenenfalls einem Wechsel zum G-BA. Das ist für ein Informationsziel überschaubar, verlangt aber Scrollen und bei der Frage nach dem Anmeldeweg einen Seitenwechsel. Zeit- oder Klickzahlen wurden nicht erhoben; die Einschätzung bleibt qualitativ.
 
-\textbf{Zufriedenheit.} Für die 47-jährige Persona liegt keine Befragung vor; ihre Zufriedenheit wird daher nicht behauptet. Die 54-jährige Lehrerin berichtete den Umbuchungsvorgang als intuitiv und problemlos. Das ist ein positiver qualitativer Einzelbefund zur wahrgenommenen Bedienbarkeit eines anderen Vorgangs und keine repräsentative Bewertung. Eine ausdrückliche Zufriedenheitsbewertung der Terminauswahl wurde nicht berichtet.
+\accentlabel{Zufriedenheit.} Für die 47-jährige Persona liegt keine Befragung vor; ihre Zufriedenheit wird daher nicht behauptet. Die 54-jährige Lehrerin berichtete den Umbuchungsvorgang als intuitiv und problemlos. Das ist ein positiver qualitativer Einzelbefund zur wahrgenommenen Bedienbarkeit eines anderen Vorgangs und keine repräsentative Bewertung. Eine ausdrückliche Zufriedenheitsbewertung der Terminauswahl wurde nicht berichtet.
 
 \small
+\noindent
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.18\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{0.19\textwidth}|}
 \hline
 \textbf{Beobachtung/Quelle} & \textbf{Prinzip} & \textbf{Auswirkung auf Nutzerziel} & \textbf{Noch zu prüfen}\\
@@ -134,17 +155,17 @@ Kalenderhilfe: hohe Auslastung erschwert freie Termine; Kalender nur für nächs
 
 \textit{Priorisierung: [n/3] nennt die betroffenen Erfolgskriterien; D = direkt beobachtet, H = heuristische Ableitung, keine Nutzermessung.}
 
-\textbf{Priorität 1 [2/3; D] -- ersten Buchungstag eindeutig benennen.} Die SH-Seite sollte „erst nach dem 1. August 2027“ mit „voraussichtlich ab dem 1. August 2027“ abstimmen. Sie sollte außerdem die Selbstanmeldung ab dem geplanten Start und den späteren Einladungsversand klar unterscheiden. Vor Veröffentlichung muss die zuständige Stelle den tatsächlichen Stichtag bestätigen.
+\accentlabel{Priorität 1 [2/3; D] -- ersten Buchungstag eindeutig benennen.} Die SH-Seite sollte „erst nach dem 1. August 2027“ mit „voraussichtlich ab dem 1. August 2027“ abstimmen. Sie sollte außerdem die Selbstanmeldung ab dem geplanten Start und den späteren Einladungsversand klar unterscheiden. Vor Veröffentlichung muss die zuständige Stelle den tatsächlichen Stichtag bestätigen.
 
-\textbf{Priorität 2 [1/3; D] -- Altersangaben vereinheitlichen.} Die öffentliche Kalenderhilfe sollte die Altersgrenze mit Startseite und G-BA abgleichen und einen Aktualisierungsstand nennen. Prüfkriterium: Auf allen öffentlichen Einstiegsseiten steht derselbe aktuelle Altersbereich.
+\accentlabel{Priorität 2 [1/3; D] -- Altersangaben vereinheitlichen.} Die öffentliche Kalenderhilfe sollte die Altersgrenze mit Startseite und G-BA abgleichen und einen Aktualisierungsstand nennen. Prüfkriterium: Auf allen öffentlichen Einstiegsseiten steht derselbe aktuelle Altersbereich.
 
-\textbf{Priorität 3 [1/3; H] -- Zielgruppe früher sichtbar machen.} Ein Hinweis auf die geplante Erweiterung oder ein Sprunglink im oberen Einstiegsbereich könnte die Suche erleichtern. Das ist ein Verbesserungsvorschlag aus der beobachteten Platzierung, kein getestetes Ergebnis.
+\accentlabel{Priorität 3 [1/3; H] -- Zielgruppe früher sichtbar machen.} Ein Hinweis auf die geplante Erweiterung oder ein Sprunglink im oberen Einstiegsbereich könnte die Suche erleichtern. Das ist ein Verbesserungsvorschlag aus der beobachteten Platzierung, kein getestetes Ergebnis.
 
-\textbf{Grenzen.} Die Analyse beruht auf einer heuristischen Prüferin und öffentlichen Inhalten, nicht auf einer repräsentativen Untersuchung. Die Terminauswahl der 54-Jährigen ist Verfügbarkeitskontext und kein automatischer Interface-Mangel; ihre positive Rückmeldung bleibt ein qualitativer Einzelbefund. Effizienz ist nur qualitativ eingeschätzt, Zufriedenheit der 47-Jährigen nicht erhoben. Die bedingte Kontrastberechnung und die nicht zuverlässig sichtbare mobile Emulation ersetzen keine Messung bzw. Prüfung am realen Gerät. Zeitabhängige Angaben sind vor Abgabe erneut zu verifizieren.
+\accentlabel{Grenzen.} Die Analyse beruht auf einer heuristischen Prüferin und öffentlichen Inhalten, nicht auf einer repräsentativen Untersuchung. Die Terminauswahl der 54-Jährigen ist Verfügbarkeitskontext und kein automatischer Interface-Mangel; ihre positive Rückmeldung bleibt ein qualitativer Einzelbefund. Effizienz ist nur qualitativ eingeschätzt, Zufriedenheit der 47-Jährigen nicht erhoben. Die bedingte Kontrastberechnung und die nicht zuverlässig sichtbare mobile Emulation ersetzen keine Messung bzw. Prüfung am realen Gerät. Zeitabhängige Angaben sind vor Abgabe erneut zu verifizieren.
 
 Ein anschließender Nutzertest könnte die Informationsaufgabe mit freiwilligen Testpersonen prüfen: Sie sollen den Start der Selbstanmeldung und den Beginn persönlicher Einladungen aus den öffentlichen Seiten herausfinden und anschließend in eigenen Worten wiedergeben. Verständnisfehler und Abbrüche wären aussagekräftiger als eine erfundene Zeit- oder Klickzahl. Ein solcher Test wurde für diese Arbeit nicht durchgeführt.
 
-\textbf{Fazit.} Für die Seminararbeit ist die öffentliche Prüfung des Teilnahmebeginns der geeignete zentrale Use Case: Er ist ohne Zugangsdaten vollständig nachvollziehbar und ermöglicht die Anwendung aller sechs Kriterien. Die Website liefert die wesentlichen Informationen, lässt aber bei genauem Buchungsbeginn und über Unterseiten hinweg vermeidbare Unklarheiten. Die Umbuchungsbefragung ergänzt die Bewertung als einzelner qualitativer Befund, ohne einen zweiten Hauptfall zu bilden.
+\accentlabel{Fazit.} Für die Seminararbeit ist die öffentliche Prüfung des Teilnahmebeginns der geeignete zentrale Use Case: Er ist ohne Zugangsdaten vollständig nachvollziehbar und ermöglicht die Anwendung aller sechs Kriterien. Die Website liefert die wesentlichen Informationen, lässt aber bei genauem Buchungsbeginn und über Unterseiten hinweg vermeidbare Unklarheiten. Die Umbuchungsbefragung ergänzt die Bewertung als einzelner qualitativer Befund, ohne einen zweiten Hauptfall zu bilden.
 
 \section*{Quellen}
 
