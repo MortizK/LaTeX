@@ -19,9 +19,9 @@
 ## TODO						
 
 - [x] Verteilte Systeme - Thema für Hausarbeit: Starlink?
-- [ ] Verteilte Systeme - Hausarbeit überarbeiten.	
+- [x] Verteilte Systeme - Hausarbeit überarbeiten.	
 - [x] Verteilte Systeme - Klausur Lernen
 - [x] Maschinelles Lernen - Klausur Lernen
 - [x] Grundlagen KI - Programm fertigstellen (MVP)
-- [ ] Grundlagen KI - Program Finalisieren und Verstehen
+- [x] Grundlagen KI - Program Finalisieren und Verstehen
 - [ ] Interaktive Systeme - Heuristische Evaluierung von einer Webseite		
