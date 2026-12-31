@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[margin=20mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+\urlstyle{same}
+
+\definecolor{screeningmagenta}{HTML}{B1004F}
+\definecolor{screeningpink}{HTML}{FDEBF1}
+\definecolor{screeningwhite}{HTML}{F9F9F9}
+
+\newcommand{\criterion}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Ergonomische Bewertung der Mammographie-Screening-Website}\\[-1pt]
+{\large Schleswig-Holstein}\\[2pt]
+{\small Moritz \quad -- \quad Interaktive Systeme}
+\end{center}
+\vspace{-5pt}
+
+\section*{1 \quad Ziel und Nutzungskontext}
+Die Website des Mammographie-Screening-Programms Schleswig-Holstein bündelt Informationen zum Programm, zu Standorten, Kontakt und Terminorganisation. Bewertet werden die öffentlich zugänglichen Seiten, insbesondere Startseite, Programm, Standorte und häufige Fragen. Das eingeloggte Terminportal konnte mangels temporärer Zugangsdaten nicht selbst untersucht werden. Die Untersuchung ist daher eine qualitative Expertenbewertung und keine vollständige Usability-Prüfung des Portals.\cite{website}
+
+Typische Nutzerinnen sind eingeladene Teilnehmerinnen, die einen Standort, organisatorische Hinweise oder eine Terminänderung suchen, sowie Frauen, die vor einer Teilnahme erst die Voraussetzungen und den Ablauf klären möchten. Das sind unterschiedliche Nutzungssituationen: Die erste ist auf eine konkrete Erledigung ausgerichtet, die zweite auf das Auffinden und Verstehen verlässlicher Informationen.
+
+Die Persona Ida (54, Lehrerin, ohne Auffälligkeiten) nimmt am regulären Screening teil. Sie möchte ihren vorgeschlagenen Termin auf einen Nachmittag verschieben, weil sie beruflich nur dann Zeit hat. Die beispielhafte Einladung verweist für Terminänderungen auf den Online-Termin-Kalender.\cite{invitation}
+
+Die Persona Lotte (46, berufstätig) möchte wissen, ob und wann sie teilnehmen kann, wie sie einen Termin erhält und was sie dafür vorbereiten sollte. Ihr konkretes Szenario lautet: Sie öffnet die Startseite, sucht die Information zur neuen Altersgruppe, klärt den frühesten Zeitpunkt für eine Terminvereinbarung und prüft, wann sie mit einer Einladung rechnen kann. Die Teilnahme für 45- bis 49-Jährige ist voraussichtlich ab dem 1. August 2027 möglich; persönliche Einladungen sollen voraussichtlich ab dem 1. Januar 2028 folgen.\cite{website,gba}
+
+Ida ist die primäre Persona für die Terminumbuchung. Lotte dient als Persona für den öffentlich prüfbaren Evaluationsweg, da das Terminportal ohne temporäre Zugangsdaten nicht geöffnet werden kann. Die heuristische Prüfung erfolgt als kriteriengeleiteter Expertenrundgang entlang von Lottes Szenario: Die Startseite und die verlinkten Informationsseiten werden auf Desktop- und Mobilansicht verfolgt und die dabei sichtbaren Dialog- und Darstellungsmerkmale mit den ausgewählten Normprinzipien verglichen. Festgehalten werden jeweils Beobachtung und Auswirkung auf das Nutzerziel. Es wurden weder Aufgaben im Terminportal selbst ausgeführt noch Kontrastwerte technisch gemessen.
+
+Ergänzend berichtet eine Person mit eigener Portal-Erfahrung, die Umbuchung sei intuitiv gewesen und erfolgreich gelungen. Dieses einzelne Interview ist Nutzerfeedback, aber keine eigene Inspektion der Portaloberfläche. Die berichtete geringe Zahl an Nachmittagsterminen kann die Möglichkeit einschränken, einen passenden Termin zu finden; sie wird nicht als Bedienfehler gewertet. Die vermutete Erklärung, dass vorgeschlagene Termine bereits Plätze belegen, ist nicht belegt.
+
+\section*{2 \quad Dialoggestaltung}
+Die folgenden Prinzipien aus DIN EN ISO 9241-110 werden auf den Informationsweg angewendet. Portalbedienung ist ausdrücklich nicht Teil der heuristischen Prüfung.\cite{iso110}
+
+\criterion{Aufgabenangemessenheit.}
+Ein Dialog soll die Aufgabe unterstützen, ohne unnötige Schritte zu verlangen. Auf der Startseite führen deutlich beschriftete Einstiege zu Programm, Standorten, Kontakt, Downloads und häufigen Fragen. Der Hinweis zur Erweiterung ab 45 Jahren ist ebenfalls auf der Startseite sichtbar und verlinkt auf den G-BA. Damit kann Lotte die Altersgrenze und den voraussichtlichen Start schnell einordnen. Für die konkrete Frage, wie sie einen Termin erhält, muss sie dem Link folgen; die Information ist also vorhanden, aber nicht vollständig am Einstieg gebündelt. Die Standortseite bietet eine Postleitzahlsuche, die zu einer konkreten Standortaufgabe passt.
+
+\criterion{Selbstbeschreibungsfähigkeit.}
+Bedienelemente und Rückmeldungen sollen verständlich machen, was als Nächstes möglich ist. Auf dem Desktop ergänzen Textlabels die Kacheln und Symbole; etwa sind „Standorte“ und „Häufige Fragen“ unmittelbar benannt. Auch auf der Standortseite erläutert eine Legende die Symbole für stationäre Zentren und aktuelle bzw. planmäßige Standorte des Mammobils. In der mobilen Ansicht ist die Hauptnavigation zunächst hinter einem alleinstehenden Menü-Symbol verborgen. Das ist geläufig, aber weniger explizit als eine zusätzliche Beschriftung „Menü“; für wenig erfahrene Nutzerinnen kann so ein zusätzlicher Interpretationsschritt entstehen.
+
+\criterion{Erwartungskonformität.}
+Bezeichnungen und Abläufe sollen den Erwartungen der Nutzer entsprechen. Die üblichen Einstiege „Programm“, „Standorte“ und „Kontakt“ passen zu den erwarteten Aufgaben einer Informationswebsite. Auf der Startseite gibt es zusätzlich Kacheln für zentrale Ziele; die Standortseite verwendet eine Postleitzahlsuche und unterscheidet in der Legende stationäre, aktive und planmäßige mobile Angebote. Die Inhalte sind damit über vertraute Begriffe und Symbole erreichbar. Die mobile Ansicht ersetzt die sichtbare Textnavigation durch ein Menü-Symbol, die Inhalte selbst bleiben aber in einer vertikalen Folge zugänglich. Insgesamt ist die Navigation vorhersehbar; die Weiterleitung zur externen G-BA-Seite für Details zur Erweiterung ist ein kleiner Medienbruch.
+
+\section*{3 \quad Informationsdarstellung}
+Bewertet werden Gruppierung und Ausrichtung, Schriftgestaltung sowie Farbe und Kontrast. Die Befunde stützen sich auf die bereitgestellten Desktop- und Mobilansichten sowie die Standortseite.\cite{website,iso112}
+
+\criterion{Gruppierung und Abstände.}
+Zusammengehörige Informationen sollen räumlich zusammenstehen und durch passende Abstände als Einheiten erkennbar sein. Auf der Startseite stehen häufig genutzte Aufgaben als Kacheln beieinander. Auf der Standortseite werden Ort, Adresse, zugehörige Postleitzahlen und Terminzeitraum jeweils in einer Karte bzw. Tabellenzeile zusammengefasst. Das unterstützt Ida, wenn sie einen erreichbaren Ort sucht, und Lotte, wenn sie die regionale Organisation verstehen möchte. Positiv ist auch die vorgeschaltete Postleitzahlsuche. Die Vielzahl an Orts- und Postleitzahlangaben bleibt jedoch informationsdicht; die Gruppierung reduziert den Suchaufwand, beseitigt ihn aber nicht vollständig.
+
+\criterion{Ausrichtung und Fluchtlinien.}
+Eine konsistente Ausrichtung erleichtert das Vergleichen und Erfassen. Die Desktopansicht ordnet die Einstiegskacheln in einem Raster an; wiederkehrende Karten und Überschriften schaffen klare visuelle Fluchtlinien. Auf dem Mobilgerät werden die Kacheln und Ortsangaben untereinander dargestellt, statt in einer schmalen Mehrspaltenansicht zu verbleiben. Dadurch bleibt der Inhalt lesbar und die Hierarchie erkennbar. Der Preis dafür ist eine deutlich größere Seitenlänge: Lotte muss auf dem Mobilgerät weiter scrollen, bis sie alle Informationsbereiche erreicht.
+
+\criterion{Schrift und Farbe.}
+Schrift soll am Bildschirm gut lesbar sein; Farbe soll sparsam, konsistent und nicht als einziges Unterscheidungsmerkmal eingesetzt werden. Die Startseite nutzt große, klar gegliederte Überschriften und überwiegend dunkle Schrift auf hellem Grund. Auf dem Mobilgerät ist die Begrüßungsüberschrift sehr groß und bricht in viele Zeilen um. Sie bleibt lesbar, schiebt aber weitere Inhalte weit nach unten. Die Markenfarben Magenta und Rosa strukturieren Kopfbereich, Symbole und Hervorhebungen. Kacheln und aktive Regionsauswahl sind zusätzlich beschriftet, sodass die Farbe nicht allein die Bedeutung trägt. Einzelne graue Angaben auf blassrosa Standortkarten wirken im Screenshot schwächer kontrastiert als der übrige dunkle Text; dies ist eine visuelle Einschätzung, keine gemessene Kontrastprüfung. Die folgenden Näherungswerte stammen aus den bereitgestellten Screenshots:
+
+\begin{center}
+\small
+\fcolorbox{black!20}{screeningmagenta}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#B1004F
+\qquad
+\fcolorbox{black!20}{screeningpink}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#FDEBF1
+\qquad
+\fcolorbox{black!20}{screeningwhite}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#F9F9F9
+\end{center}
+
+\newpage
+\section*{4 \quad Usability-Bewertung und Fazit}
+Gebrauchstauglichkeit wird anhand von Effektivität, Effizienz und Zufriedenheit beurteilt. Die Bewertung bezieht sich auf Lottes öffentliche Informationsaufgabe; für das gesperrte Terminportal wird keine vollständige Gesamtbewertung behauptet.\cite{iso11}
+
+\criterion{Effektivität.}
+Lotte kann auf der Startseite die Altersausweitung finden und über den G-BA-Link erfahren, ab wann eine Terminvereinbarung voraussichtlich möglich ist und wann Einladungen beginnen. Die FAQ beantworten außerdem praktische Fragen, etwa was zum Termin mitzubringen ist. Für die Kernaufgabe „Teilnahme ab 45 Jahren verstehen“ ist das Angebot wirksam. Ihr Ziel, schon vorab alle nötigen Schritte zu kennen, wird allerdings erst durch das Wechseln zwischen Startseite, G-BA-Information und FAQ vollständig abgedeckt.
+
+\criterion{Effizienz.}
+Die Kacheln und die Standortsuche nach Postleitzahl bieten direkte Einstiege. Für die neue Altersgruppe ist der Link auf der Startseite hilfreich, der weitere Informationsweg führt aber auf eine externe Seite. Die lange Standortübersicht und die auf dem Mobilgerät notwendige vertikale Navigation erhöhen den Such- und Scrollaufwand. Eine kompakte Zusammenfassung der Schritte für 45- bis 49-Jährige mit direktem Verweis auf die zuständige Terminvereinbarung könnte die Informationssuche verkürzen.
+
+\criterion{Zufriedenheit.}
+Die interviewte Person konnte erfolgreich umbuchen und empfand das Portal als intuitiv. Das ist ein positives, aber einzelnes Erfahrungsbeispiel und erlaubt keine allgemeine Aussage zur Zufriedenheit aller Nutzerinnen. Die begrenzte Auswahl an Nachmittagsterminen betrifft zunächst die Verfügbarkeit; ohne Prüfung des Portals lässt sie sich nicht der Gestaltung der Oberfläche zuschreiben.
+
+Insgesamt unterstützt die Website die öffentliche Informationssuche durch erkennbare Einstiege, eine konsistente visuelle Sprache und aktuelle Hinweise zur Altersausweitung. Für Lottes Aufgabe ist die Effektivität gut, die Effizienz durch den Seitenwechsel und den langen mobilen Informationsweg eingeschränkt. Das einzelne Interview liefert einen positiven Hinweis zur Bedienung des Terminportals, reicht aber nicht für eine allgemeine Zufriedenheitsbewertung. Sinnvolle Verbesserungen wären, Anspruch, Selbstanmeldung und Einladungszeitpunkt für 45- bis 49-Jährige direkt zusammenzuführen, den mobilen Menüeinstieg explizit zu beschriften und die Lesbarkeit der grauen Angaben auf blassrosa Flächen zu prüfen. Die Bedienbarkeit des Terminportals kann mit den vorliegenden Zugängen nicht abschließend bewertet werden.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{1pt}
+
+\bibitem{website}
+Mammographie-Screening Schleswig-Holstein
+\url{https://mamma-screening-sh.de/}. Abgerufen am 31.12.2026.
+
+\bibitem{gba}
+Gemeinsamer Bundesausschuss: Mammographie-Screening: Ausweitung des Programms für Frauen im Alter von 45 bis 49 Jahren.
+\url{https://www.g-ba.de/themen/methodenbewertung/erwachsene/krebsfrueherkennung/mammographie-screening-45plus/}. Abgerufen am 31.12.2026.
+
+\bibitem{invitation}
+Mammographie-Screening Schleswig-Holstein: Beispielhafte Einladung, bereitgestelltes PDF \url{https://mamma-screening-sh.de/wp-content/uploads/2025/01/250127-MS-SH_Einladung.pdf}. Abgerufen am 31.12.2026
+
+\bibitem{iso11}
+DIN EN ISO 9241-11: Ergonomie der Mensch-System-Interaktion, Teil 11: Gebrauchstauglichkeit: Begriffe und Konzepte.
+
+\bibitem{iso110}
+DIN EN ISO 9241-110: Ergonomie der Mensch-System-Interaktion, Teil 110: Interaktionsprinzipien.
+
+\bibitem{iso112}
+DIN EN ISO 9241-112: Ergonomie der Mensch-System-Interaktion, Teil 112: Grundsätze der Informationsdarstellung.
+
+\end{thebibliography}
+
+\end{document}
