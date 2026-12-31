@@ -64,7 +64,9 @@ Abgabe: 08.01.2027 in "Moodle"
 
 Ida, 54 Jahre alt, Lehrerin, ohne Auffälligkeiten an der Brust, nimmt am regulären Screening teil. Sie muss den vorgeschlagenen Termin umbuchen, da sie beruflich nur nachmittags Zeit hat.
 
-Lotte, 46 Jahre alt, berufstätig, möchte am Mammographie-Screening teilnehmen können, sobald dies für die Altersgruppe 45–49 voraussichtlich ab dem 1. August 2027 möglich ist. Sie möchte wissen, wie sie dann selbst einen Termin vereinbaren kann, wann sie mit einer Einladung rechnen kann und was sie vorbereiten kann.
+Lotte, 46 Jahre alt, berufstätig und von Protanopie betroffen, möchte am Mammographie-Screening teilnehmen können, sobald dies für die Altersgruppe 45–49 voraussichtlich ab dem 1. August 2027 möglich ist. Sie möchte wissen, wie sie dann selbst einen Termin vereinbaren kann, wann sie mit einer Einladung rechnen kann und was sie vorbereiten kann. Im Paper dient sie als individueller Prüfungsblick auf die Farbdarstellung, nicht als repräsentativ für alle Farbsehschwächen.
+
+Alma ist 50 Jahre alt, berufstätig und Rollstuhlnutzerin. Sie möchte vor der Nutzung wissen, ob die Website digital barrierefrei ist, welche Einschränkungen bekannt sind und wie sie Barrieren melden kann.
 
 (Evlt weitere Persone, Ehrenamtliches Helferin, ...)
 
@@ -96,6 +98,8 @@ Lotte, 46 Jahre alt, berufstätig, möchte am Mammographie-Screening teilnehmen 
   - [Hilfe](https://dienste.mammasoft.de/otm-sh/faqs)
 
 - [Häufige Fragen](https://mamma-screening-sh.de/haeufige-fragen/)
+
+- [Barrierefreiheit](https://mamma-screening-sh.de/barrierefreiheit/)
 
 - [Informationsmaterial](https://www.mammo-programm.de/de/informationsmaterial)
 

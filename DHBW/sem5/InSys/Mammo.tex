@@ -18,6 +18,9 @@
 \definecolor{screeningmagenta}{HTML}{B1004F}
 \definecolor{screeningpink}{HTML}{FDEBF1}
 \definecolor{screeningwhite}{HTML}{F9F9F9}
+\definecolor{protanmagenta}{HTML}{404450}
+\definecolor{protanpink}{HTML}{EDEEF1}
+\definecolor{protanwhite}{HTML}{F9F9F9}
 
 \newcommand{\criterion}[1]{\par\smallskip\noindent\textbf{#1}\quad}
 
@@ -37,9 +40,11 @@ Typische Nutzerinnen sind eingeladene Teilnehmerinnen, die einen Standort, organ
 
 Die Persona Ida (54, Lehrerin, ohne Auffälligkeiten) nimmt am regulären Screening teil. Sie möchte ihren vorgeschlagenen Termin auf einen Nachmittag verschieben, weil sie beruflich nur dann Zeit hat. Die beispielhafte Einladung verweist für Terminänderungen auf den Online-Termin-Kalender.\cite{invitation}
 
-Die Persona Lotte (46, berufstätig) möchte wissen, ob und wann sie teilnehmen kann, wie sie einen Termin erhält und was sie dafür vorbereiten sollte. Ihr konkretes Szenario lautet: Sie öffnet die Startseite, sucht die Information zur neuen Altersgruppe, klärt den frühesten Zeitpunkt für eine Terminvereinbarung und prüft, wann sie mit einer Einladung rechnen kann. Die Teilnahme für 45- bis 49-Jährige ist voraussichtlich ab dem 1. August 2027 möglich; persönliche Einladungen sollen voraussichtlich ab dem 1. Januar 2028 folgen.\cite{website,gba}
+Die Persona Lotte (46, berufstätig, mit Protanopie) möchte wissen, ob und wann sie teilnehmen kann, wie sie einen Termin erhält und was sie dafür vorbereiten sollte. Ihr konkretes Szenario lautet: Sie öffnet die Startseite, sucht die Information zur neuen Altersgruppe, klärt den frühesten Zeitpunkt für eine Terminvereinbarung und prüft, wann sie mit einer Einladung rechnen kann. Die Teilnahme für 45- bis 49-Jährige ist voraussichtlich ab dem 1. August 2027 möglich; persönliche Einladungen sollen voraussichtlich ab dem 1. Januar 2028 folgen.\cite{website,gba}
 
-Ida ist die primäre Persona für die Terminumbuchung. Lotte dient als Persona für den öffentlich prüfbaren Evaluationsweg, da das Terminportal ohne temporäre Zugangsdaten nicht geöffnet werden kann. Die heuristische Prüfung erfolgt als kriteriengeleiteter Expertenrundgang entlang von Lottes Szenario: Die Startseite und die verlinkten Informationsseiten werden auf Desktop- und Mobilansicht verfolgt und die dabei sichtbaren Dialog- und Darstellungsmerkmale mit den ausgewählten Normprinzipien verglichen. Festgehalten werden jeweils Beobachtung und Auswirkung auf das Nutzerziel. Es wurden weder Aufgaben im Terminportal selbst ausgeführt noch Kontrastwerte technisch gemessen.
+Alma (50, berufstätig, Rollstuhlnutzerin) möchte vor der Nutzung erfahren, wie die Website ihre digitale Barrierefreiheit beschreibt, welche Einschränkungen bekannt sind und wie sie Rückmeldung geben kann.\cite{accessibility}
+
+Ida ist die primäre Persona für die Terminumbuchung. Lotte und Alma dienen für die öffentlich prüfbaren Informationswege, da das Terminportal ohne temporäre Zugangsdaten nicht geöffnet werden kann. Die heuristische Prüfung folgt Lottes Szenario auf Desktop und Mobilgerät sowie Almas Weg durch die Erklärung zur Barrierefreiheit. Festgehalten werden Beobachtung und Auswirkung auf das Nutzerziel. Die Prüfung der Erklärung bewertet ihre Informationsleistung, nicht die technische Konformität der Website; Screenreader- und Tastaturtests sowie Kontrastmessungen wurden nicht durchgeführt.
 
 Ergänzend berichtet eine Person mit eigener Portal-Erfahrung, die Umbuchung sei intuitiv gewesen und erfolgreich gelungen. Dieses einzelne Interview ist Nutzerfeedback, aber keine eigene Inspektion der Portaloberfläche. Die berichtete geringe Zahl an Nachmittagsterminen kann die Möglichkeit einschränken, einen passenden Termin zu finden; sie wird nicht als Bedienfehler gewertet. Die vermutete Erklärung, dass vorgeschlagene Termine bereits Plätze belegen, ist nicht belegt.
 
@@ -65,23 +70,28 @@ Zusammengehörige Informationen sollen räumlich zusammenstehen und durch passen
 Eine konsistente Ausrichtung erleichtert das Vergleichen und Erfassen. Die Desktopansicht ordnet die Einstiegskacheln in einem Raster an; wiederkehrende Karten und Überschriften schaffen klare visuelle Fluchtlinien. Auf dem Mobilgerät werden die Kacheln und Ortsangaben untereinander dargestellt, statt in einer schmalen Mehrspaltenansicht zu verbleiben. Dadurch bleibt der Inhalt lesbar und die Hierarchie erkennbar. Der Preis dafür ist eine deutlich größere Seitenlänge: Lotte muss auf dem Mobilgerät weiter scrollen, bis sie alle Informationsbereiche erreicht.
 
 \criterion{Schrift und Farbe.}
-Schrift soll am Bildschirm gut lesbar sein; Farbe soll sparsam, konsistent und nicht als einziges Unterscheidungsmerkmal eingesetzt werden. Die Startseite nutzt große, klar gegliederte Überschriften und überwiegend dunkle Schrift auf hellem Grund. Auf dem Mobilgerät ist die Begrüßungsüberschrift sehr groß und bricht in viele Zeilen um. Sie bleibt lesbar, schiebt aber weitere Inhalte weit nach unten. Die Markenfarben Magenta und Rosa strukturieren Kopfbereich, Symbole und Hervorhebungen. Kacheln und aktive Regionsauswahl sind zusätzlich beschriftet, sodass die Farbe nicht allein die Bedeutung trägt. Einzelne graue Angaben auf blassrosa Standortkarten wirken im Screenshot schwächer kontrastiert als der übrige dunkle Text; dies ist eine visuelle Einschätzung, keine gemessene Kontrastprüfung. Die folgenden Näherungswerte stammen aus den bereitgestellten Screenshots:
+Schrift soll am Bildschirm gut lesbar sein; Farbe soll sparsam, konsistent und nicht als einziges Unterscheidungsmerkmal eingesetzt werden. Die Startseite nutzt große, klar gegliederte Überschriften und überwiegend dunkle Schrift auf hellem Grund. Auf dem Mobilgerät ist die Begrüßungsüberschrift sehr groß und bricht in viele Zeilen um. Sie bleibt lesbar, schiebt aber weitere Inhalte weit nach unten. Die Markenfarben Magenta und Rosa strukturieren Kopfbereich, Symbole und Hervorhebungen. Kacheln und aktive Regionsauswahl sind zusätzlich beschriftet, sodass die Farbe nicht allein die Bedeutung trägt. Einzelne graue Angaben auf blassrosa Standortkarten wirken im Screenshot schwächer kontrastiert als der übrige dunkle Text; dies ist eine visuelle Einschätzung, keine gemessene Kontrastprüfung. Die folgende Gegenüberstellung zeigt Näherungswerte der Hauptfarben aus den bereitgestellten Screenshots und eine schematische Protanopie-Simulation. Sie ist keine Aussage über Lottes individuelle Farbwahrnehmung:
 
 \begin{center}
 \small
-\fcolorbox{black!20}{screeningmagenta}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#B1004F
-\qquad
-\fcolorbox{black!20}{screeningpink}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#FDEBF1
-\qquad
-\fcolorbox{black!20}{screeningwhite}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#F9F9F9
+\begin{tabular}{lll}
+ & Website-Farbe & Protanopie-Näherung\\
+Magenta & \fcolorbox{black!20}{screeningmagenta}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#B1004F
+ & \fcolorbox{black!20}{protanmagenta}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#404450\\
+Rosa & \fcolorbox{black!20}{screeningpink}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#FDEBF1
+ & \fcolorbox{black!20}{protanpink}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#EDEEF1\\
+Heller Hintergrund & \fcolorbox{black!20}{screeningwhite}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#F9F9F9
+ & \fcolorbox{black!20}{protanwhite}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#F9F9F9
+\end{tabular}
 \end{center}
 
-\newpage
 \section*{4 \quad Usability-Bewertung und Fazit}
-Gebrauchstauglichkeit wird anhand von Effektivität, Effizienz und Zufriedenheit beurteilt. Die Bewertung bezieht sich auf Lottes öffentliche Informationsaufgabe; für das gesperrte Terminportal wird keine vollständige Gesamtbewertung behauptet.\cite{iso11}
+Gebrauchstauglichkeit wird anhand von Effektivität, Effizienz und Zufriedenheit beurteilt. Die Bewertung bezieht sich auf Lottes Informationsaufgabe und Almas Suche nach Angaben zur digitalen Barrierefreiheit; für das gesperrte Terminportal wird keine vollständige Gesamtbewertung behauptet.\cite{iso11}
 
 \criterion{Effektivität.}
 Lotte kann auf der Startseite die Altersausweitung finden und über den G-BA-Link erfahren, ab wann eine Terminvereinbarung voraussichtlich möglich ist und wann Einladungen beginnen. Die FAQ beantworten außerdem praktische Fragen, etwa was zum Termin mitzubringen ist. Für die Kernaufgabe „Teilnahme ab 45 Jahren verstehen“ ist das Angebot wirksam. Ihr Ziel, schon vorab alle nötigen Schritte zu kennen, wird allerdings erst durch das Wechseln zwischen Startseite, G-BA-Information und FAQ vollständig abgedeckt.
+
+Alma findet in der Erklärung den Status „teilweise vereinbar“, bekannte Einschränkungen wie fehlende Erläuterungen in Leichter Sprache und Deutscher Gebärdensprache sowie eine Kontaktmöglichkeit für Rückmeldungen.\cite{accessibility} Damit kann sie sich orientieren und Barrieren melden. Die Erklärung bleibt jedoch eine Selbstauskunft und liefert keine detaillierte Aussage dazu, wie einzelne Funktionen mit unterschiedlichen Zugangsmethoden nutzbar sind.
 
 \criterion{Effizienz.}
 Die Kacheln und die Standortsuche nach Postleitzahl bieten direkte Einstiege. Für die neue Altersgruppe ist der Link auf der Startseite hilfreich, der weitere Informationsweg führt aber auf eine externe Seite. Die lange Standortübersicht und die auf dem Mobilgerät notwendige vertikale Navigation erhöhen den Such- und Scrollaufwand. Eine kompakte Zusammenfassung der Schritte für 45- bis 49-Jährige mit direktem Verweis auf die zuständige Terminvereinbarung könnte die Informationssuche verkürzen.
@@ -89,8 +99,9 @@ Die Kacheln und die Standortsuche nach Postleitzahl bieten direkte Einstiege. F�
 \criterion{Zufriedenheit.}
 Die interviewte Person konnte erfolgreich umbuchen und empfand das Portal als intuitiv. Das ist ein positives, aber einzelnes Erfahrungsbeispiel und erlaubt keine allgemeine Aussage zur Zufriedenheit aller Nutzerinnen. Die begrenzte Auswahl an Nachmittagsterminen betrifft zunächst die Verfügbarkeit; ohne Prüfung des Portals lässt sie sich nicht der Gestaltung der Oberfläche zuschreiben.
 
-Insgesamt unterstützt die Website die öffentliche Informationssuche durch erkennbare Einstiege, eine konsistente visuelle Sprache und aktuelle Hinweise zur Altersausweitung. Für Lottes Aufgabe ist die Effektivität gut, die Effizienz durch den Seitenwechsel und den langen mobilen Informationsweg eingeschränkt. Das einzelne Interview liefert einen positiven Hinweis zur Bedienung des Terminportals, reicht aber nicht für eine allgemeine Zufriedenheitsbewertung. Sinnvolle Verbesserungen wären, Anspruch, Selbstanmeldung und Einladungszeitpunkt für 45- bis 49-Jährige direkt zusammenzuführen, den mobilen Menüeinstieg explizit zu beschriften und die Lesbarkeit der grauen Angaben auf blassrosa Flächen zu prüfen. Die Bedienbarkeit des Terminportals kann mit den vorliegenden Zugängen nicht abschließend bewertet werden.
+Insgesamt unterstützt die Website die öffentliche Informationssuche durch erkennbare Einstiege, eine konsistente visuelle Sprache und aktuelle Hinweise zur Altersausweitung. Für Lottes Aufgabe ist die Effektivität gut, die Effizienz durch den Seitenwechsel und den langen mobilen Informationsweg eingeschränkt. Alma erhält eine Orientierung über erklärte Einschränkungen, aber keine technische Prüfung der konkreten Nutzung. Das einzelne Interview liefert einen positiven Hinweis zur Bedienung des Terminportals, reicht aber nicht für eine allgemeine Zufriedenheitsbewertung. Sinnvolle Verbesserungen wären, Anspruch, Selbstanmeldung und Einladungszeitpunkt für 45- bis 49-Jährige direkt zusammenzuführen, den mobilen Menüeinstieg explizit zu beschriften und die Lesbarkeit der grauen Angaben auf blassrosa Flächen zu prüfen. Die Bedienbarkeit des Terminportals kann mit den vorliegenden Zugängen nicht abschließend bewertet werden.
 
+\newpage
 \begin{thebibliography}{9}
 \small
 \setlength{\itemsep}{1pt}
@@ -98,6 +109,10 @@ Insgesamt unterstützt die Website die öffentliche Informationssuche durch erke
 \bibitem{website}
 Mammographie-Screening Schleswig-Holstein
 \url{https://mamma-screening-sh.de/}. Abgerufen am 31.12.2026.
+
+\bibitem{accessibility}
+Mammographie-Screening Schleswig-Holstein: Erklärung zur Barrierefreiheit.
+\url{https://mamma-screening-sh.de/barrierefreiheit/}. Abgerufen am 31.12.2026.
 
 \bibitem{gba}
 Gemeinsamer Bundesausschuss: Mammographie-Screening: Ausweitung des Programms für Frauen im Alter von 45 bis 49 Jahren.
