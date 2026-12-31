@@ -7,6 +7,7 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tabularx}
@@ -18,12 +19,14 @@
 
 \definecolor{screeningmagenta}{HTML}{B1004F}
 \definecolor{screeningpink}{HTML}{E91E63}
+\definecolor{screeninggray}{HTML}{777777}
 \definecolor{screeningwhite}{HTML}{F9F9F9}
 \definecolor{protanmagenta}{HTML}{404450}
 \definecolor{protanpink}{HTML}{5E6064}
 \definecolor{protanwhite}{HTML}{F9F9F9}
 
 \newcommand{\criterion}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\colorswatch}[1]{\raisebox{0.15ex}{\fcolorbox{black!30}{#1}{\rule{0pt}{0.75em}\hspace{0.9em}}}}
 
 \begin{document}
 
@@ -71,7 +74,7 @@ Zusammengehörige Informationen sollen räumlich zusammenstehen und durch passen
 Eine konsistente Ausrichtung erleichtert das Vergleichen und Erfassen. Die Desktopansicht ordnet die Einstiegskacheln in einem Raster an; wiederkehrende Karten und Überschriften schaffen klare visuelle Fluchtlinien. Auf dem Mobilgerät werden die Kacheln und Ortsangaben untereinander dargestellt, statt in einer schmalen Mehrspaltenansicht zu verbleiben. Dadurch bleibt der Inhalt lesbar und die Hierarchie erkennbar. Der Preis dafür ist eine deutlich größere Seitenlänge und damit mehr Scrollaufwand im mobilen Informationsweg.
 
 \criterion{Schrift und Farbe.}
-Schrift soll am Bildschirm gut lesbar sein; Farbe soll sparsam, konsistent und nicht als einziges Unterscheidungsmerkmal eingesetzt werden. Die Startseite nutzt große, klar gegliederte Überschriften und überwiegend dunkle Schrift auf hellem Grund. Die Markenfarben strukturieren Kopfbereich, Symbole und Hervorhebungen; Kacheln und Regionsreiter sind zusätzlich beschriftet. Für drei sichtbare Elemente wurden die berechneten CSS-Vorder- und Hintergrundfarben ausgelesen und daraus die Kontrastverhältnisse nach relativer Luminanz bestimmt: Die Magenta-Überschrift (\#B1004F auf \#F9F9F9) erreicht 6,69:1. Der aktive Regionsreiter „Ost“ (\#FFFFFF auf \#E91E63) erreicht 4,35:1; grauer Zusatztext in einer Standortkarte (\#777777 auf \#FFFFFF) 4,48:1. Die beiden kleineren Texte liegen damit knapp unter dem AA-Richtwert von 4,5:1, den Chrome DevTools zum Vergleich ausweist. Diese Einzelmessungen sind keine vollständige Kontrastprüfung der Website.\cite{chromedevtools}
+Schrift soll am Bildschirm gut lesbar sein; Farbe soll sparsam, konsistent und nicht als einziges Unterscheidungsmerkmal eingesetzt werden. Die Startseite nutzt große, klar gegliederte Überschriften und überwiegend dunkle Schrift auf hellem Grund. Die Markenfarben strukturieren Kopfbereich, Symbole und Hervorhebungen; Kacheln und Regionsreiter sind zusätzlich beschriftet. Für drei sichtbare Elemente wurden die berechneten CSS-Vorder- und Hintergrundfarben ausgelesen und daraus die Kontrastverhältnisse nach relativer Luminanz bestimmt: Die Magenta-Überschrift (\colorswatch{screeningmagenta}\,\texttt{\#B1004F} auf \colorswatch{screeningwhite}\,\texttt{\#F9F9F9}) erreicht 6,69:1. Der aktive Regionsreiter „Ost“ (\colorswatch{screeningwhite}\,\texttt{\#FFFFFF} auf \colorswatch{screeningpink}\,\texttt{\#E91E63}) erreicht 4,35:1; grauer Zusatztext in einer Standortkarte (\colorswatch{screeninggray}\,\texttt{\#777777} auf \colorswatch{screeningwhite}\,\texttt{\#FFFFFF}) 4,48:1. Die beiden kleineren Texte liegen damit knapp unter dem AA-Richtwert von 4,5:1, den Chrome DevTools zum Vergleich ausweist. Diese Einzelmessungen sind keine vollständige Kontrastprüfung der Website.\cite{chromedevtools}
 
 Die Farbflächen zeigen dieselben drei Websitefarben einmal unverändert und einmal mit der Protanopie-Emulation aus Chrome DevTools. Die Simulation dient der Veranschaulichung, nicht als Abbild von Lottes individueller Wahrnehmung. Sie ersetzt weder die Kontrastprüfung noch eine Prüfung, ob Informationen zusätzlich durch Text oder Symbole erkennbar sind.\cite{chromedevtools}
 
@@ -87,6 +90,21 @@ Seitenhintergrund & \fcolorbox{black!20}{screeningwhite}{\rule{0pt}{1.1em}\hspac
  & \fcolorbox{black!20}{protanwhite}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#F9F9F9
 \end{tabular}
 \end{center}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig/mammographie-original.png}\\[-2pt]
+{\footnotesize Originalansicht}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{fig/mammographie-protanopia.png}\\[-2pt]
+{\footnotesize Protanopie-Emulation}
+\end{minipage}
+\caption{Gegenüberstellung desselben Chrome-Ausschnitts der Startseite (760\,\(\times\)\,480 CSS-Pixel). Die Emulation veranschaulicht mögliche Farbverschiebungen, nicht Lottes individuelle Wahrnehmung.}
+\end{figure}
 
 \section*{4 \quad Usability-Bewertung und Fazit}
 Gebrauchstauglichkeit wird anhand von Effektivität, Effizienz und Zufriedenheit beurteilt. Die Bewertung bezieht sich auf Lottes und Emmas Informationsaufgaben; für das gesperrte Terminportal wird keine vollständige Gesamtbewertung behauptet.\cite{iso11}
