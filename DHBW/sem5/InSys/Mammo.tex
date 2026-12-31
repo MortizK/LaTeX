@@ -27,6 +27,7 @@
 
 \newcommand{\criterion}[1]{\par\smallskip\noindent\textbf{#1}\quad}
 \newcommand{\colorswatch}[1]{\raisebox{0.15ex}{\fcolorbox{black!30}{#1}{\rule{0pt}{0.75em}\hspace{0.9em}}}}
+\newcommand{\textsample}[2]{\raisebox{0.15ex}{\fcolorbox{black!30}{#2}{\strut\hspace{0.15em}\textcolor{#1}{Mammographie}\hspace{0.15em}}}}
 
 \begin{document}
 
@@ -74,22 +75,21 @@ Zusammengehörige Informationen sollen räumlich zusammenstehen und durch passen
 Eine konsistente Ausrichtung erleichtert das Vergleichen und Erfassen. Die Desktopansicht ordnet die Einstiegskacheln in einem Raster an; wiederkehrende Karten und Überschriften schaffen klare visuelle Fluchtlinien. Auf dem Mobilgerät werden die Kacheln und Ortsangaben untereinander dargestellt, statt in einer schmalen Mehrspaltenansicht zu verbleiben. Dadurch bleibt der Inhalt lesbar und die Hierarchie erkennbar. Der Preis dafür ist eine deutlich größere Seitenlänge und damit mehr Scrollaufwand im mobilen Informationsweg.
 
 \criterion{Schrift und Farbe.}
-Schrift soll am Bildschirm gut lesbar sein; Farbe soll sparsam, konsistent und nicht als einziges Unterscheidungsmerkmal eingesetzt werden. Die Startseite nutzt große, klar gegliederte Überschriften und überwiegend dunkle Schrift auf hellem Grund. Die Markenfarben strukturieren Kopfbereich, Symbole und Hervorhebungen; Kacheln und Regionsreiter sind zusätzlich beschriftet. Für drei sichtbare Elemente wurden die berechneten CSS-Vorder- und Hintergrundfarben ausgelesen und daraus die Kontrastverhältnisse nach relativer Luminanz bestimmt: Die Magenta-Überschrift (\colorswatch{screeningmagenta}\,\texttt{\#B1004F} auf \colorswatch{screeningwhite}\,\texttt{\#F9F9F9}) erreicht 6,69:1. Der aktive Regionsreiter „Ost“ (\colorswatch{screeningwhite}\,\texttt{\#FFFFFF} auf \colorswatch{screeningpink}\,\texttt{\#E91E63}) erreicht 4,35:1; grauer Zusatztext in einer Standortkarte (\colorswatch{screeninggray}\,\texttt{\#777777} auf \colorswatch{screeningwhite}\,\texttt{\#FFFFFF}) 4,48:1. Die beiden kleineren Texte liegen damit knapp unter dem AA-Richtwert von 4,5:1, den Chrome DevTools zum Vergleich ausweist. Diese Einzelmessungen sind keine vollständige Kontrastprüfung der Website.\cite{chromedevtools}
-
-Die Farbflächen zeigen dieselben drei Websitefarben einmal unverändert und einmal mit der Protanopie-Emulation aus Chrome DevTools. Die Simulation dient der Veranschaulichung, nicht als Abbild von Lottes individueller Wahrnehmung. Sie ersetzt weder die Kontrastprüfung noch eine Prüfung, ob Informationen zusätzlich durch Text oder Symbole erkennbar sind.\cite{chromedevtools}
+Schrift soll am Bildschirm gut lesbar sein; Farbe soll sparsam, konsistent und nicht als einziges Unterscheidungsmerkmal eingesetzt werden. Die Startseite nutzt große, klar gegliederte Überschriften und überwiegend dunkle Schrift auf hellem Grund. Die Markenfarben strukturieren Kopfbereich, Symbole und Hervorhebungen; Kacheln und Regionsreiter sind zusätzlich beschriftet. Für drei sichtbare Elemente wurden die berechneten CSS-Vorder- und Hintergrundfarben ausgelesen und daraus die Kontrastverhältnisse nach relativer Luminanz bestimmt: Die Magenta-Überschrift (\colorswatch{screeningmagenta}\,\texttt{\#B1004F} auf \colorswatch{screeningwhite}\,\texttt{\#F9F9F9}) erreicht 6,69:1. Der aktive Regionsreiter „Ost“ (\colorswatch{screeningwhite}\,\texttt{\#FFFFFF} auf \colorswatch{screeningpink}\,\texttt{\#E91E63}) erreicht 4,35:1; grauer Zusatztext in einer Standortkarte (\colorswatch{screeninggray}\,\texttt{\#777777} auf \colorswatch{screeningwhite}\,\texttt{\#FFFFFF}) 4,48:1. 
 
 \begin{center}
 \small
-\begin{tabular}{lll}
- & Website-Farbe & Protanopie-Emulation\\
-Überschrift (Magenta) & \fcolorbox{black!20}{screeningmagenta}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#B1004F
- & \fcolorbox{black!20}{protanmagenta}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#404450\\
-Aktiver Reiter (Rosa) & \fcolorbox{black!20}{screeningpink}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#E91E63
- & \fcolorbox{black!20}{protanpink}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#5E6064\\
-Seitenhintergrund & \fcolorbox{black!20}{screeningwhite}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#F9F9F9
- & \fcolorbox{black!20}{protanwhite}{\rule{0pt}{1.1em}\hspace{1.5em}}\ \#F9F9F9
-\end{tabular}
+\begin{tabularx}{\linewidth}{l>{\centering\arraybackslash}Xr}
+\textbf{Textstelle} & \textbf{Beispieltext} & \textbf{Kontrast}\\
+Überschrift & \textsample{screeningmagenta}{screeningwhite} & 6,69:1\\
+Aktiver Reiter „Ost“ & \textsample{screeningwhite}{screeningpink} & 4,35:1\\
+Standort-Zusatztext & \textsample{screeninggray}{screeningwhite} & 4,48:1
+\end{tabularx}
 \end{center}
+
+Die beiden kleineren Texte liegen damit knapp unter dem AA-Richtwert von 4,5:1, den Chrome DevTools zum Vergleich ausweist. Diese Einzelmessungen sind keine vollständige Kontrastprüfung der Website.\cite{chromedevtools}
+
+Die Farbflächen zeigen dieselben drei Websitefarben einmal unverändert und einmal mit der Protanopie-Emulation aus Chrome DevTools. Die Simulation dient der Veranschaulichung, nicht als Abbild von Lottes individueller Wahrnehmung. Sie ersetzt weder die Kontrastprüfung noch eine Prüfung, ob Informationen zusätzlich durch Text oder Symbole erkennbar sind.\cite{chromedevtools}
 
 \begin{figure}[ht]
 \centering
