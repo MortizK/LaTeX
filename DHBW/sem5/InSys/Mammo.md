@@ -64,9 +64,9 @@ Abgabe: 08.01.2027 in "Moodle"
 
 Ida, 54 Jahre alt, Lehrerin, ohne Auffälligkeiten an der Brust, nimmt am regulären Screening teil. Sie muss den vorgeschlagenen Termin umbuchen, da sie beruflich nur nachmittags Zeit hat.
 
-Lotte, 46 Jahre alt, berufstätig und von Protanopie betroffen, möchte am Mammographie-Screening teilnehmen können, sobald dies für die Altersgruppe 45–49 voraussichtlich ab dem 1. August 2027 möglich ist. Sie möchte wissen, wie sie dann selbst einen Termin vereinbaren kann, wann sie mit einer Einladung rechnen kann und was sie vorbereiten kann. Im Paper dient sie als individueller Prüfungsblick auf die Farbdarstellung, nicht als repräsentativ für alle Farbsehschwächen.
+Lotte, 46 Jahre alt, berufstätig und von Protanopie betroffen, möchte am Mammographie-Screening teilnehmen können, sobald dies für die Altersgruppe 45–49 voraussichtlich ab dem 1. August 2027 möglich ist. Sie möchte wissen, wie sie dann selbst einen Termin vereinbaren kann, wann sie mit einer Einladung rechnen kann und was sie vorbereiten kann. Bei farbigen Hinweisen benötigt sie zusätzliche Beschriftungen oder Symbole, damit die Information nicht allein über Farbe vermittelt wird. Im Paper dient sie als individueller Prüfungsblick auf Farbe und Kontrast, nicht als repräsentativ für alle Farbsehschwächen.
 
-Alma ist 50 Jahre alt, berufstätig und Rollstuhlnutzerin. Sie möchte vor der Nutzung wissen, ob die Website digital barrierefrei ist, welche Einschränkungen bekannt sind und wie sie Barrieren melden kann.
+Emma ist 21 Jahre alt, Studentin und Tochter einer blinden Mutter. Sie möchte die Erklärung zur Barrierefreiheit finden und daraus einschätzen, ob ihre Mutter die Website eigenständig nutzen kann, welche Einschränkungen bekannt sind und wie sich Barrieren melden lassen. Eine bestimmte Hilfstechnologie ihrer Mutter wird nicht vorausgesetzt.
 
 (Evlt weitere Persone, Ehrenamtliches Helferin, ...)
 
