@@ -24,4 +24,5 @@
 - [x] Maschinelles Lernen - Klausur Lernen
 - [x] Grundlagen KI - Programm fertigstellen (MVP)
 - [x] Grundlagen KI - Program Finalisieren und Verstehen
-- [ ] Interaktive Systeme - Heuristische Evaluierung von einer Webseite		
+- [x] Interaktive Systeme - Heuristische Evaluierung von einer Webseite
+  - [x] Die Personas Visuell aus dem Text herausheben, sodass diese im Verlauf des Lesens leichter zu unterscheiden sind (Symbolik)
